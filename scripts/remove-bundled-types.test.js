@@ -495,6 +495,132 @@ test("does not retry unsafe methods, network exceptions, or aborted requests", a
     assert.equal(networkAttempts, 1);
 });
 
+test("retries scan timeouts while fetching responses or reading bodies at every endpoint", async t => {
+    const logger = t.mock.method(console, "error", () => {});
+    for (const phase of ["response", "body"]) {
+        for (const url of Object.keys(npmResponses("first"))) {
+            await t.test(`${phase}: ${url}`, async context => {
+                const root = fixture(context, { first: {} });
+                const { fetcher } = mockRegistry(npmResponses("first"));
+                let attempts = 0;
+                let now = 0;
+                /** @type {number[]} */
+                const delays = [];
+                const client = createNpmFetch(async (input, options) => {
+                    if (requestUrl(input) === url && attempts++ === 0) {
+                        const timeout = new DOMException("The operation was aborted due to timeout", "TimeoutError");
+                        if (phase === "response") {
+                            throw timeout;
+                        }
+                        const aborted = new Error("The operation was aborted", { cause: timeout });
+                        aborted.name = "AbortError";
+                        return new Response(
+                            new ReadableStream({
+                                start(controller) {
+                                    controller.error(aborted);
+                                },
+                            }),
+                        );
+                    }
+                    return fetcher(input, options);
+                }, async ms => {
+                    now += ms;
+                }, () => now);
+                assert.deepEqual(
+                    await findRemovals(root, client, {
+                        wait: async ms => {
+                            delays.push(ms);
+                            now += ms;
+                        },
+                    }),
+                    [{ typingsPackageName: "first", libraryName: "first", asOfVersion: "2.0.0" }],
+                );
+                assert.equal(attempts, 2);
+                assert.equal(delays.length, 1);
+                assert.ok(delays[0] >= 500 && delays[0] <= 1_000);
+                assert.ok(logger.mock.calls.some(call => {
+                    const message = String(call.arguments[0]);
+                    return message.includes("Retrying @types/first") && message.includes(url)
+                        && message.includes(phase === "body" ? "response body" : "fetch metadata response");
+                }));
+            });
+        }
+    }
+});
+
+test("bounds scan timeout retries and reports the package, URL and original cause", async t => {
+    t.mock.method(console, "error", () => {});
+    const root = fixture(t, { first: {} });
+    const url = "https://api.npmjs.org/downloads/point/last-month/@types/first";
+    const timeout = new DOMException("The operation was aborted due to timeout", "TimeoutError");
+    const { fetcher } = mockRegistry(npmResponses("first"));
+    let attempts = 0;
+    /** @type {number[]} */
+    const delays = [];
+    await assert.rejects(
+        findRemovals(root, async (input, options) => {
+            if (requestUrl(input) === url) {
+                attempts++;
+                throw timeout;
+            }
+            return fetcher(input, options);
+        }, {
+            wait: async ms => {
+                delays.push(ms);
+            },
+        }),
+        error => {
+            assert.ok(error instanceof Error);
+            assert.match(error.message, /Timed out checking @types\/first after 6 attempts/);
+            assert.ok(error.cause instanceof Error);
+            assert.ok(error.cause.message.includes(url));
+            assert.equal(error.cause.cause, timeout);
+            return true;
+        },
+    );
+    assert.equal(attempts, 6);
+    assert.equal(delays.length, 5);
+    for (const [index, delay] of delays.entries()) {
+        assert.ok(delay >= 500 * 2 ** index && delay <= 1_000 * 2 ** index);
+    }
+});
+
+test("does not retry caller cancellation, network errors or malformed JSON during scans", async t => {
+    const root = fixture(t, { first: {} });
+    const url = "https://registry.npmjs.org/first/latest";
+    for (
+        const failure of [new DOMException("Cancelled", "AbortError"), new TypeError("Network unavailable"), undefined]
+    ) {
+        let attempts = 0;
+        let waits = 0;
+        await assert.rejects(
+            findRemovals(root, async () => {
+                attempts++;
+                if (failure) {
+                    throw failure;
+                }
+                return new Response("not JSON");
+            }, {
+                wait: async () => {
+                    waits++;
+                },
+            }),
+            error => {
+                assert.ok(error instanceof Error);
+                assert.ok(error.message.includes(url));
+                if (failure) {
+                    assert.equal(error.cause, failure);
+                } else {
+                    assert.ok(error.cause instanceof SyntaxError);
+                }
+                return true;
+            },
+        );
+        assert.equal(attempts, 1);
+        assert.equal(waits, 0);
+    }
+});
+
 test("rejects excessive Retry-After delays rather than overflowing the timer and retrying early", async () => {
     const client = createNpmFetch(async () =>
         new Response(null, {

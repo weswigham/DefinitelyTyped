@@ -23,6 +23,22 @@ function logPackage(message) {
     console.error(`${packageProgress}${message}`);
 }
 
+/** @param {number} attempt */
+function retryDelay(attempt) {
+    return Math.ceil(Math.min(60_000, 1_000 * 2 ** attempt) * (0.5 + Math.random() / 2));
+}
+
+/** @param {unknown} error */
+function isTimeout(error) {
+    while (error instanceof Error) {
+        if (error.name === "TimeoutError") {
+            return true;
+        }
+        error = error.cause;
+    }
+    return false;
+}
+
 /**
  * @param {typeof fetch} fetcher
  * @param {(ms: number, signal?: AbortSignal) => Promise<void>} wait
@@ -76,7 +92,7 @@ export function createNpmFetch(
                 }
                 const delay = Number.isFinite(requestedDelay)
                     ? Math.max(0, requestedDelay)
-                    : Math.ceil(Math.min(60_000, 1_000 * 2 ** attempt) * (0.5 + Math.random() / 2));
+                    : retryDelay(attempt);
                 if (isDownloadRequest) {
                     downloadCooldownUntil = Math.max(downloadCooldownUntil, now() + delay);
                 }
@@ -107,7 +123,7 @@ export const npmFetch = createNpmFetch();
  * @typedef {Removal & { testCommand: string }} TestedRemoval
  * @typedef {{ path: string; error: string }} TestFailure
  * @typedef {(name: string) => Promise<Record<string, unknown> | undefined>} TypesMetadataReader
- * @typedef {{ shardIndex?: number; shardCount?: number; packageNames?: readonly string[]; readTypesMetadata?: TypesMetadataReader }} ScanOptions
+ * @typedef {{ shardIndex?: number; shardCount?: number; packageNames?: readonly string[]; readTypesMetadata?: TypesMetadataReader; wait?: (ms: number) => Promise<void> }} ScanOptions
  */
 
 /**
@@ -170,9 +186,14 @@ export function hasBundledTypes(libraryName, manifest, fileNames) {
  * @param {boolean} skipServerErrors
  */
 async function fetchJson(url, fetcher, skipServerErrors = false) {
-    const response = await fetcher(url, {
-        headers: { accept: "application/json" },
-    });
+    let response;
+    try {
+        response = await fetcher(url, {
+            headers: { accept: "application/json" },
+        });
+    } catch (cause) {
+        throw new Error(`Failed to fetch metadata response: ${url}`, { cause });
+    }
     if (response.status === 404 || (skipServerErrors && response.status >= 500 && response.status < 600)) {
         logPackage(`Skipping unavailable metadata (HTTP ${response.status}): ${url}`);
         await response.body?.cancel();
@@ -184,7 +205,12 @@ async function fetchJson(url, fetcher, skipServerErrors = false) {
     if (!response.body) {
         throw new Error(`Missing JSON response body: ${url}`);
     }
-    const result = await json(Readable.from(response.body, { signal: AbortSignal.timeout(30_000) }));
+    let result;
+    try {
+        result = await json(Readable.from(response.body, { signal: AbortSignal.timeout(30_000) }));
+    } catch (cause) {
+        throw new Error(`Failed to read JSON metadata response body: ${url}`, { cause });
+    }
     if (!isRecord(result)) {
         throw new Error(`Expected an object from ${url}`);
     }
@@ -313,7 +339,8 @@ async function findRemoval(typingsPackageName, fetcher, readTypesMetadata) {
 export async function findRemovals(
     repoRoot,
     fetcher = npmFetch,
-    { shardIndex = 0, shardCount = 1, packageNames: includedNames, readTypesMetadata } = {},
+    { shardIndex = 0, shardCount = 1, packageNames: includedNames, readTypesMetadata, wait = ms => setTimeout(ms) } =
+        {},
 ) {
     if (
         !Number.isSafeInteger(shardCount) || shardCount < 1
@@ -342,7 +369,25 @@ export async function findRemovals(
         for (const [index, name] of packageNames.entries()) {
             packageProgress = `[${index + 1}/${packageNames.length}] `;
             logPackage(`Checking @types/${name}`);
-            const removal = await findRemoval(name, fetcher, readTypesMetadata);
+            let removal;
+            for (let attempt = 0;; attempt++) {
+                try {
+                    removal = await findRemoval(name, fetcher, readTypesMetadata);
+                    break;
+                } catch (error) {
+                    if (!isTimeout(error)) {
+                        throw error;
+                    }
+                    if (attempt === 5) {
+                        throw new Error(`Timed out checking @types/${name} after 6 attempts`, { cause: error });
+                    }
+                    const delay = retryDelay(attempt);
+                    logPackage(
+                        `Retrying @types/${name} in ${delay}ms (retry ${attempt + 1}/5, timeout): ${error}`,
+                    );
+                    await wait(delay);
+                }
+            }
             if (removal) {
                 removals.push(removal);
             }
