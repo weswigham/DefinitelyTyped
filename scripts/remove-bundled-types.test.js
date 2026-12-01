@@ -83,6 +83,7 @@ assert.equal(removed.length, 1);
 assert.equal(fs.existsSync(path.join("types", removed[0])), false);
 const plan = JSON.parse(fs.readFileSync(".test-plan.json", "utf8"))[removed[0]] || {};
 if (plan.noReport) process.exit(1);
+if (plan.nothingAffected) process.exit(0);
 if (plan.malformedReport) {
     fs.writeFileSync(report, "not JSON");
     process.exit(1);
@@ -1431,6 +1432,17 @@ test("retries DT validation failures without package results, then rolls back an
     assert.equal(git(root, "rev-parse", "HEAD"), base);
     assert.equal(git(root, "status", "--porcelain"), "");
     assert.equal(commands(root).filter(command => command.args[1] === "test-all").length, 2);
+});
+
+test("accepts a successful DT run that writes no report because no packages were affected", async t => {
+    const root = fixture(t, { first: {} });
+    writeJson(join(root, ".test-plan.json"), { first: { nothingAffected: true } });
+    const base = initializeGit(root);
+    const { fetcher } = mockRegistry(npmResponses("first"));
+    assert.ok(await runRemoval(root, fetcher));
+    assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
+    assert.equal(git(root, "status", "--porcelain"), "");
+    assert.equal(commands(root).filter(command => command.args[1] === "test-all").length, 1);
 });
 
 test("rolls back malformed test results without undoing earlier successful removal commits", async t => {

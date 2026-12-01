@@ -192,7 +192,7 @@ async function fetchJson(url, fetcher, skipServerErrors = false) {
             headers: { accept: "application/json" },
         });
     } catch (cause) {
-        throw new Error(`Failed to fetch metadata response: ${url}`, { cause });
+        throw new Error(`Failed to fetch metadata response: ${url}: ${cause}`, { cause });
     }
     if (response.status === 404 || (skipServerErrors && response.status >= 500 && response.status < 600)) {
         logPackage(`Skipping unavailable metadata (HTTP ${response.status}): ${url}`);
@@ -209,7 +209,7 @@ async function fetchJson(url, fetcher, skipServerErrors = false) {
     try {
         result = await json(Readable.from(response.body, { signal: AbortSignal.timeout(30_000) }));
     } catch (cause) {
-        throw new Error(`Failed to read JSON metadata response body: ${url}`, { cause });
+        throw new Error(`Failed to read JSON metadata response body: ${url}: ${cause}`, { cause });
     }
     if (!isRecord(result)) {
         throw new Error(`Expected an object from ${url}`);
@@ -454,7 +454,9 @@ function runAffectedTests(repoRoot, pnpmPath, reportPath, diffBase) {
     const command = ["pnpm", ...args].map(arg => /\s/.test(arg) ? JSON.stringify(arg) : arg).join(" ");
     if (!existsSync(reportPath)) {
         if (passed) {
-            throw new Error("DT tests exited successfully without writing their failure report");
+            // dtslint-runner exits 0 without writing its report when no packages are affected.
+            console.error("DT tests exited successfully without a failure report; treating as no failures");
+            return { passed: true, failures: [], command };
         }
         console.error("DT validation failed before reporting individual package failures");
         return { passed: false, failures: [], command };
