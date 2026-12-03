@@ -470,7 +470,7 @@ test("bounds native HTTP retries and applies exponential backoff with jitter", a
     }
 });
 
-test("does not retry unsafe methods, network exceptions, or aborted requests", async () => {
+test("does not retry unsafe methods or aborted requests", async () => {
     let attempts = 0;
     const controller = new AbortController();
     const client = createNpmFetch(
@@ -486,14 +486,53 @@ test("does not retry unsafe methods, network exceptions, or aborted requests", a
         name: "AbortError",
     });
     assert.equal(attempts, 2);
+});
+
+test("retries read-only requests after connection failures such as EPIPE, with bounded backoff", async t => {
+    const logger = t.mock.method(console, "error", () => {});
+    const epipe = Object.assign(new Error("write EPIPE"), { code: "EPIPE" });
+    let attempts = 0;
+    /** @type {number[]} */
+    const delays = [];
+    const flaky = createNpmFetch(async () => {
+        if (attempts++ === 0) {
+            throw new TypeError("fetch failed", { cause: epipe });
+        }
+        return Response.json({ ok: true });
+    }, async ms => {
+        delays.push(ms);
+    });
+    assert.deepEqual(await (await flaky("https://registry.npmjs.org/%40types%2Fflaky")).json(), { ok: true });
+    assert.equal(attempts, 2);
+    assert.equal(delays.length, 1);
+    assert.ok(delays[0] >= 500 && delays[0] <= 1_000);
+    assert.ok(logger.mock.calls.some(call => String(call.arguments[0]).includes("write EPIPE")));
 
     let networkAttempts = 0;
     const unavailable = createNpmFetch(async () => {
         networkAttempts++;
         throw new TypeError("Network unavailable");
-    });
+    }, async () => {});
     await assert.rejects(unavailable("https://registry.npmjs.org/unavailable"), /Network unavailable/);
-    assert.equal(networkAttempts, 1);
+    assert.equal(networkAttempts, 6);
+
+    let postAttempts = 0;
+    const post = createNpmFetch(async () => {
+        postAttempts++;
+        throw new TypeError("fetch failed", { cause: epipe });
+    }, async () => {});
+    await assert.rejects(post("https://registry.npmjs.org/write", { method: "POST" }), /fetch failed/);
+    assert.equal(postAttempts, 1);
+
+    let abortedAttempts = 0;
+    const controller = new AbortController();
+    const aborted = createNpmFetch(async () => {
+        abortedAttempts++;
+        controller.abort();
+        throw new TypeError("fetch failed", { cause: epipe });
+    }, async () => {});
+    await assert.rejects(aborted("https://registry.npmjs.org/read", { signal: controller.signal }), /fetch failed/);
+    assert.equal(abortedAttempts, 1);
 });
 
 test("retries scan timeouts while fetching responses or reading bodies at every endpoint", async t => {

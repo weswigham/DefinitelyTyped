@@ -74,10 +74,22 @@ export function createNpmFetch(
                     lastDownloadRequest = now();
                 }
                 const timeout = AbortSignal.timeout(30_000);
-                const response = await fetcher(input, {
-                    ...options,
-                    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-                });
+                let response;
+                try {
+                    response = await fetcher(input, {
+                        ...options,
+                        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+                    });
+                } catch (error) {
+                    // fetch reports connection failures (e.g. EPIPE/ECONNRESET on a stale pooled socket) as TypeError.
+                    if (
+                        !(error instanceof TypeError) || !["GET", "HEAD"].includes(method) || signal?.aborted
+                        || attempt === 5
+                    ) {
+                        throw error;
+                    }
+                    return { delay: retryDelay(attempt), reason: String(error.cause ?? error) };
+                }
                 if (!["GET", "HEAD"].includes(method) || !retryableStatuses.includes(response.status)) {
                     return { response };
                 }
@@ -100,17 +112,17 @@ export function createNpmFetch(
                     return { response };
                 }
                 await response.body?.cancel();
-                return { response, delay };
+                return { response, delay, reason: `HTTP ${response.status}` };
             };
             const pending = isDownloadRequest ? downloadQueue.then(request) : request();
             if (isDownloadRequest) {
                 downloadQueue = pending.then(() => {}, () => {});
             }
-            const { response, delay } = await pending;
+            const { response, delay, reason } = await pending;
             if (delay === undefined) {
-                return response;
+                return /** @type {Response} */ (response);
             }
-            logPackage(`Retrying ${url} in ${delay}ms (retry ${attempt + 1}/5, HTTP ${response.status})`);
+            logPackage(`Retrying ${url} in ${delay}ms (retry ${attempt + 1}/5, ${reason})`);
             await wait(delay, signal ?? undefined);
         }
     };
