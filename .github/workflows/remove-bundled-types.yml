@@ -70,16 +70,23 @@ jobs:
           if-no-files-found: error
           retention-days: 2
 
-  remove-bundled-types:
+  validate:
     needs: [prepare, scan]
-    permissions:
-      contents: write
-      pull-requests: write
     runs-on: ubuntu-latest
-    if: github.repository == 'DefinitelyTyped/DefinitelyTyped'
     timeout-minutes: 360
-
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
+      # Each removal triggers a full workspace install, so reclaim runner disk space first.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.prepare.outputs.commit }}
@@ -93,15 +100,54 @@ jobs:
           path: ${{ runner.temp }}/bundled-types-candidates
 
       - name: Commit each removal, test and roll back failures
+        run: |
+          git config user.email "290192711+typescript-automation[bot]@users.noreply.github.com"
+          git config user.name "typescript-automation[bot]"
+          pnpm --silent run remove-bundled-types --candidates "$RUNNER_TEMP/bundled-types-candidates" \
+            --results "$RUNNER_TEMP/validated-${{ matrix.shard }}.json" \
+            --shard-index ${{ matrix.shard }} --shard-count 10
+
+      # Results are written incrementally, so upload them even if this shard failed part way through.
+      - name: Upload validation results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundled-types-validated-${{ matrix.shard }}
+          path: ${{ runner.temp }}/validated-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          retention-days: 2
+
+  remove-bundled-types:
+    needs: [prepare, validate]
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    if: ${{ !cancelled() && github.repository == 'DefinitelyTyped/DefinitelyTyped' && needs.validate.result != 'skipped' }}
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+      - uses: ./.github/actions/setup-for-scripts
+
+      - name: Download validation results
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bundled-types-validated-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/bundled-types-validated
+
+      - name: Commit validated removals
         id: removals
         run: |
           git config user.email "290192711+typescript-automation[bot]@users.noreply.github.com"
           git config user.name "typescript-automation[bot]"
-          pnpm --silent run remove-bundled-types --candidates "$RUNNER_TEMP/bundled-types-candidates" > "$RUNNER_TEMP/comment.md"
+          pnpm --silent run remove-bundled-types --apply "$RUNNER_TEMP/bundled-types-validated" --allow-partial > "$RUNNER_TEMP/comment.md"
           if [ -s "$RUNNER_TEMP/comment.md" ]; then
             echo "has-removals=true" >> "$GITHUB_OUTPUT"
           fi
-
       - if: steps.removals.outputs.has-removals == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
