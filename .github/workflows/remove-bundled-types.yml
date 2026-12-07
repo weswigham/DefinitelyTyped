@@ -122,7 +122,7 @@ jobs:
       contents: write
       pull-requests: write
     runs-on: ubuntu-latest
-    if: ${{ !cancelled() && github.repository == 'DefinitelyTyped/DefinitelyTyped' && needs.validate.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.validate.result != 'skipped' }}
     timeout-minutes: 60
 
     steps:
