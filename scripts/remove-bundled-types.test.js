@@ -46,8 +46,14 @@ fs.mkdirSync(".test-state", { recursive: true });
 fs.appendFileSync(".test-state/commands.jsonl", JSON.stringify({
     args,
     head: cp.execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+    loglevel: process.env.npm_config_loglevel ?? null,
 }) + "\\n");
-if (args[0] === "install") process.exit(0);
+if (args[0] === "install") {
+    const installs = fs.readFileSync(".test-state/commands.jsonl", "utf8").trim().split("\\n")
+        .filter(line => JSON.parse(line).args[0] === "install").length;
+    const failing = JSON.parse(fs.readFileSync(".test-plan.json", "utf8")).failingInstalls || [];
+    process.exit(failing.includes(installs) ? 1 : 0);
+}
 if (args[0] !== "run") throw new Error("Unexpected pnpm arguments: " + args.join(" "));
 const script = JSON.parse(fs.readFileSync("package.json", "utf8")).scripts[args[1]];
 if (!script) throw new Error("Missing script: " + args[1]);
@@ -132,7 +138,7 @@ function runRemoval(root, fetcher) {
 
 /**
  * @param {string} root
- * @returns {{ args: string[]; head: string }[]}
+ * @returns {{ args: string[]; head: string; loglevel: string | null }[]}
  */
 function commands(root) {
     return readFileSync(join(root, ".test-state", "commands.jsonl"), "utf8").trim().split("\n").map(line =>
@@ -946,8 +952,12 @@ test("rejects empty candidate paths before querying npm or mutating the checkout
     assert.equal(existsSync(join(root, ".test-state", "commands.jsonl")), false);
 });
 
-test("requires a candidates directory when allowing partial scan results", async () => {
-    await assert.rejects(runCli(["--allow-partial"]), /--allow-partial requires --candidates/);
+test("rejects option combinations that do not belong to the selected mode", async () => {
+    await assert.rejects(runCli(["--allow-partial"]), /--allow-partial requires --candidates or --apply/);
+    await assert.rejects(runCli(["--results", "out.json"]), /--results requires --candidates/);
+    await assert.rejects(runCli(["--candidates", "dir", "--apply", "dir"]), /cannot be combined/);
+    await assert.rejects(runCli(["--candidates", "dir", "--shard-count", "2"]), /Shard options require/);
+    await assert.rejects(runCli(["--apply", " "]), /--apply requires a non-empty directory path/);
 });
 
 test("rejects incomplete, inconsistent, or stale scan artifacts before querying npm", async t => {
@@ -995,6 +1005,147 @@ test("does not remove scan candidates whose published @types versions have advan
     assert.equal(await runCli(["--candidates", directory], root, fetcher), undefined);
     assert.equal(git(root, "rev-parse", "HEAD"), commit);
     assert.equal(existsSync(join(root, "types", "first")), true);
+});
+
+test("validates candidate shards independently and applies their removals and pins as one commit each", async t => {
+    const root = fixture(t, {
+        alpha: { dependencies: { "@types/zed": "*" } },
+        zed: {},
+        consumer: { nonNpm: true, dependencies: { "@types/zed": "*" } },
+    });
+    writeJson(join(root, ".test-plan.json"), {
+        zed: { failures: ["alpha", "consumer"], pins: { alpha: "1.5.0", consumer: "1.5.0" } },
+    });
+    const base = initializeGit(root);
+    const { fetcher } = mockRegistry({
+        ...npmResponses("alpha"),
+        ...npmResponses("zed", { versions: ["1.0.0", "1.5.0"] }),
+    });
+    const candidates = join(root, ".test-state", "candidates");
+    const validated = join(root, ".test-state", "validated");
+    mkdirSync(candidates, { recursive: true });
+    mkdirSync(validated, { recursive: true });
+    writeJson(join(candidates, "0.json"), { commit: base, shardIndex: 0, shardCount: 1, packages: ["alpha", "zed"] });
+    const pnpm = join(root, "scripts", "pnpm.cjs");
+    for (const shard of ["0", "1"]) {
+        const args = ["--candidates", candidates, "--results", join(validated, `${shard}.json`)];
+        assert.equal(
+            await runCli([...args, "--shard-index", shard, "--shard-count", "2"], root, fetcher, pnpm),
+            undefined,
+        );
+        assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
+        // Each shard runs on a separate runner that starts from the scanned commit.
+        git(root, "reset", "--hard", base);
+    }
+    const [alphaShard, zedShard] = ["0", "1"].map(shard =>
+        JSON.parse(readFileSync(join(validated, `${shard}.json`), "utf8"))
+    );
+    assert.equal(alphaShard.complete, true);
+    assert.deepEqual(alphaShard.removals.map((/** @type {any} */ removal) => removal.typingsPackageName), ["alpha"]);
+    assert.deepEqual(zedShard.removals[0].pins, [
+        { file: "types/alpha/package.json", group: "dependencies", version: "1.5.0" },
+        { file: "types/consumer/package.json", group: "dependencies", version: "1.5.0" },
+    ]);
+
+    const before = commands(root).length;
+    const body = await runCli(["--apply", validated], root, fetcher, pnpm);
+    assert.ok(body);
+    assert.ok(body.includes("This run removes **2** declaration packages."));
+    assert.match(body, /validated in parallel shards/);
+    assert.doesNotMatch(body, /did not finish/);
+    assert.deepEqual(git(root, "log", "--reverse", "--format=%s", `${base}..HEAD`).split("\n"), [
+        "Remove @types/alpha; alpha now bundles types",
+        "Remove @types/zed; zed now bundles types",
+    ]);
+    assert.deepEqual(
+        Object.keys(JSON.parse(readFileSync(join(root, "notNeededPackages.json"), "utf8")).packages).sort(),
+        ["alpha", "already-removed", "zed"],
+    );
+    // The pin for alpha is skipped because alpha itself was removed by another shard.
+    assert.equal(existsSync(join(root, "types", "alpha")), false);
+    assert.equal(
+        JSON.parse(readFileSync(join(root, "types", "consumer", "package.json"), "utf8")).dependencies["@types/zed"],
+        "1.5.0",
+    );
+    assert.ok(
+        git(root, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").split("\n")
+            .includes("types/consumer/package.json"),
+    );
+    assert.deepEqual(commands(root).slice(before).map(command => command.args.slice(0, 2)), [
+        ["run", "not-needed"],
+        ["run", "not-needed"],
+    ]);
+    assert.equal(git(root, "status", "--porcelain"), "");
+});
+
+test("keeps a failed validation shard's progress and applies it only when partial results are allowed", async t => {
+    const root = fixture(t, { first: {}, second: {} });
+    writeJson(join(root, ".test-plan.json"), { second: { malformedReport: true } });
+    const base = initializeGit(root);
+    const { fetcher } = mockRegistry({ ...npmResponses("first"), ...npmResponses("second") });
+    const candidates = join(root, ".test-state", "candidates");
+    const validated = join(root, ".test-state", "validated");
+    mkdirSync(candidates, { recursive: true });
+    mkdirSync(validated, { recursive: true });
+    writeJson(join(candidates, "0.json"), {
+        commit: base,
+        shardIndex: 0,
+        shardCount: 1,
+        packages: ["first", "second"],
+    });
+    const pnpm = join(root, "scripts", "pnpm.cjs");
+    const results = join(validated, "0.json");
+    await assert.rejects(runCli(["--candidates", candidates, "--results", results], root, fetcher, pnpm), SyntaxError);
+    const partial = JSON.parse(readFileSync(results, "utf8"));
+    assert.equal(partial.complete, false);
+    assert.deepEqual(partial.removals.map((/** @type {any} */ removal) => removal.typingsPackageName), ["first"]);
+
+    git(root, "reset", "--hard", base);
+    await assert.rejects(runCli(["--apply", validated], root, fetcher, pnpm), /incomplete validation shard results/);
+    assert.equal(git(root, "rev-parse", "HEAD"), base);
+    const body = await runCli(["--apply", validated, "--allow-partial"], root, fetcher, pnpm);
+    assert.ok(body);
+    assert.ok(body.includes("This run removes **1** declaration packages."));
+    assert.match(body, /Some validation shards did not finish/);
+    assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
+    assert.equal(existsSync(join(root, "types", "second", "index.d.ts")), true);
+    assert.equal(git(root, "status", "--porcelain"), "");
+});
+
+test("rejects invalid or stale validation results before changing the checkout", async t => {
+    const root = fixture(t, { first: {} });
+    const commit = initializeGit(root);
+    const directory = join(root, ".test-state", "validated");
+    mkdirSync(directory, { recursive: true });
+    const { fetcher } = mockRegistry({});
+    const removal = {
+        typingsPackageName: "first",
+        libraryName: "first",
+        asOfVersion: "2.0.0",
+        testCommand: "pnpm run test-all",
+        pins: [],
+    };
+    const result = { commit, shardIndex: 0, shardCount: 1, complete: true, removals: [removal] };
+    /** @param {Record<string, unknown>} pin */
+    const withPin = pin => ({ ...result, removals: [{ ...removal, pins: [pin] }] });
+    for (
+        const invalid of [
+            { ...result, commit: "different-commit" },
+            { ...result, complete: undefined },
+            { ...result, removals: [{ ...removal, libraryName: "@other/first" }] },
+            withPin({ file: "types/../package.json", group: "dependencies", version: "1.0.0" }),
+            withPin({ file: "package.json", group: "dependencies", version: "1.0.0" }),
+            withPin({ file: "types/consumer/package.json", group: "scripts", version: "1.0.0" }),
+            withPin({ file: "types/consumer/package.json", group: "dependencies", version: "*" }),
+            { ...result, removals: [removal, removal] },
+        ]
+    ) {
+        writeJson(join(directory, "0.json"), invalid);
+        await assert.rejects(runCli(["--apply", directory, "--allow-partial"], root, fetcher), /validation result/);
+    }
+    assert.equal(git(root, "rev-parse", "HEAD"), commit);
+    assert.equal(existsSync(join(root, "types", "first")), true);
+    assert.equal(existsSync(join(root, ".test-state", "commands.jsonl")), false);
 });
 
 test("uses a shared scan progress marker for cache, retry, and skip messages and resets it afterward", async context => {
@@ -1482,6 +1633,60 @@ test("accepts a successful DT run that writes no report because no packages were
     assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
     assert.equal(git(root, "status", "--porcelain"), "");
     assert.equal(commands(root).filter(command => command.args[1] === "test-all").length, 1);
+});
+
+test("rolls back and skips a removal whose pnpm install fails, without silencing nested pnpm output", async t => {
+    const root = fixture(t, {
+        first: {},
+        second: {},
+        consumer: { nonNpm: true, dependencies: { "@types/first": "*" } },
+    });
+    // The second install is the one after pinning consumer for the first removal.
+    writeJson(join(root, ".test-plan.json"), {
+        first: { failures: ["consumer"], pins: { consumer: "1.0.0" } },
+        failingInstalls: [2],
+    });
+    const consumerPath = join(root, "types", "consumer", "package.json");
+    const originalConsumer = readFileSync(consumerPath, "utf8");
+    const base = initializeGit(root);
+    const { fetcher } = mockRegistry({ ...npmResponses("first"), ...npmResponses("second") });
+    const loglevel = process.env.npm_config_loglevel;
+    process.env.npm_config_loglevel = "silent";
+    let body;
+    try {
+        body = await runRemoval(root, fetcher);
+    } finally {
+        if (loglevel === undefined) {
+            delete process.env.npm_config_loglevel;
+        } else {
+            process.env.npm_config_loglevel = loglevel;
+        }
+    }
+    assert.ok(body);
+    assert.ok(body.includes("`@types/second`:") && !body.includes("`@types/first`:"));
+    assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
+    assert.equal(existsSync(join(root, "types", "first", "index.d.ts")), true);
+    assert.equal(readFileSync(consumerPath, "utf8"), originalConsumer);
+    assert.equal(git(root, "status", "--porcelain"), "");
+    assert.ok(commands(root).every(command => command.loglevel === null));
+});
+
+test("stops after three consecutive pnpm install failures, keeping earlier removal commits", async t => {
+    const root = fixture(t, { first: {}, second: {}, third: {}, fourth: {} });
+    writeJson(join(root, ".test-plan.json"), { failingInstalls: [2, 3, 4] });
+    const base = initializeGit(root);
+    const { fetcher } = mockRegistry({
+        ...npmResponses("first"),
+        ...npmResponses("second"),
+        ...npmResponses("third"),
+        ...npmResponses("fourth"),
+    });
+    await assert.rejects(runRemoval(root, fetcher), /pnpm install failed for 3 consecutive removals/);
+    assert.equal(git(root, "rev-list", "--count", `${base}..HEAD`), "1");
+    for (const name of ["second", "third", "fourth"]) {
+        assert.equal(existsSync(join(root, "types", name, "index.d.ts")), true);
+    }
+    assert.equal(git(root, "status", "--porcelain"), "");
 });
 
 test("rolls back malformed test results without undoing earlier successful removal commits", async t => {

@@ -1,6 +1,15 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    renameSync,
+    rmSync,
+    statfsSync,
+    writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
@@ -16,7 +25,13 @@ import ts from "typescript";
 // https://github.com/microsoft/DefinitelyTyped-tools/blob/a014cafa97b565021d8013e4721e8245ef3ded5e/packages/mergebot/src/pr-info.ts#L750
 const maxMonthlyDownloads = 200_000;
 const root = fileURLToPath(new URL("../", import.meta.url));
+const dependencyGroups = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
 let packageProgress = "";
+
+/** @param {string} typingsPackageName */
+function libraryNameFor(typingsPackageName) {
+    return typingsPackageName.includes("__") ? `@${typingsPackageName.replace("__", "/")}` : typingsPackageName;
+}
 
 /** @param {string} message */
 function logPackage(message) {
@@ -132,7 +147,8 @@ export const npmFetch = createNpmFetch();
 
 /**
  * @typedef {{ typingsPackageName: string; libraryName: string; asOfVersion: string }} Removal
- * @typedef {Removal & { testCommand: string }} TestedRemoval
+ * @typedef {{ file: string; group: string; version: string }} Pin
+ * @typedef {Removal & { testCommand: string; pins: Pin[] }} TestedRemoval
  * @typedef {{ path: string; error: string }} TestFailure
  * @typedef {(name: string) => Promise<Record<string, unknown> | undefined>} TypesMetadataReader
  * @typedef {{ shardIndex?: number; shardCount?: number; packageNames?: readonly string[]; readTypesMetadata?: TypesMetadataReader; wait?: (ms: number) => Promise<void> }} ScanOptions
@@ -283,9 +299,7 @@ async function getPackageFiles(libraryName, version, fetcher) {
  * @returns {Promise<Removal | undefined>}
  */
 async function findRemoval(typingsPackageName, fetcher, readTypesMetadata) {
-    const libraryName = typingsPackageName.includes("__")
-        ? `@${typingsPackageName.replace("__", "/")}`
-        : typingsPackageName;
+    const libraryName = libraryNameFor(typingsPackageName);
     const manifest = await fetchJson(`https://registry.npmjs.org/${encodeURIComponent(libraryName)}/latest`, fetcher);
     if (!manifest) {
         return undefined;
@@ -432,10 +446,14 @@ function notNeededArgs({ typingsPackageName, asOfVersion, libraryName }) {
 function runPnpm(repoRoot, pnpmPath, args, allowFailure = false) {
     const isJavaScript = /\.[cm]?js$/i.test(pnpmPath);
     console.error(`Running: pnpm ${args.join(" ")}`);
+    // `pnpm --silent run` passes npm_config_loglevel=silent to nested pnpm commands, hiding their errors.
+    const env = Object.fromEntries(
+        Object.entries(process.env).filter(([key]) => key.toLowerCase() !== "npm_config_loglevel"),
+    );
     const result = spawnSync(
         isJavaScript ? process.execPath : pnpmPath,
         [...(isJavaScript ? [pnpmPath] : []), ...args],
-        { cwd: repoRoot, stdio: ["ignore", 2, 2] },
+        { cwd: repoRoot, env, stdio: ["ignore", 2, 2] },
     );
     if (result.error) {
         throw result.error;
@@ -444,13 +462,23 @@ function runPnpm(repoRoot, pnpmPath, args, allowFailure = false) {
         throw new Error(`pnpm ${args.join(" ")} terminated with signal ${result.signal}`);
     }
     if (result.status !== 0) {
-        const message = `Command failed (${result.status}): pnpm ${args.join(" ")}`;
+        const message = `Command failed (${result.status}): pnpm ${args.join(" ")} (${freeSpace(repoRoot)})`;
         if (!allowFailure) {
             throw new Error(message);
         }
         console.error(message);
     }
     return result.status === 0;
+}
+
+/** @param {string} path */
+function freeSpace(path) {
+    try {
+        const { bavail, bsize } = statfsSync(path);
+        return `${(bavail * bsize / 2 ** 30).toFixed(1)} GiB free`;
+    } catch {
+        return "free disk space unknown";
+    }
 }
 
 /**
@@ -498,7 +526,7 @@ function runAffectedTests(repoRoot, pnpmPath, reportPath, diffBase) {
 async function dependencyPins(repoRoot, failures, removal, fetcher) {
     const typesRoot = resolve(repoRoot, "types");
     const typesName = `@types/${removal.typingsPackageName}`;
-    const groups = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
+    const groups = dependencyGroups;
     const manifests = [...new Set(failures.map(failure => failure.path))].map(path => {
         const file = resolve(typesRoot, path, "package.json");
         const fromTypes = relative(typesRoot, file);
@@ -523,9 +551,11 @@ async function dependencyPins(repoRoot, failures, removal, fetcher) {
     }
     const versions = publishedVersions(typings, typesName).filter(version => lt(version, removal.asOfVersion));
     const tags = typings["dist-tags"];
+    /** @type {{ file: string; content: string; pins: Pin[] }[]} */
     const pins = [];
     for (const { file, metadata } of manifests) {
-        let changed = false;
+        /** @type {Pin[]} */
+        const changes = [];
         for (const group of groups) {
             const dependencies = metadata[group];
             if (!isRecord(dependencies) || !Object.hasOwn(dependencies, typesName)) {
@@ -548,21 +578,22 @@ async function dependencyPins(repoRoot, failures, removal, fetcher) {
             }
             if (version !== range) {
                 dependencies[typesName] = version;
-                changed = true;
+                changes.push({ file: file.split(sep).join("/"), group, version });
                 console.error(`Pinning ${typesName} to ${version} in ${file} (${group})`);
             }
         }
-        if (changed) {
-            pins.push({ file, content: JSON.stringify(metadata, undefined, 4) + "\n" });
+        if (changes.length) {
+            pins.push({ file, content: JSON.stringify(metadata, undefined, 4) + "\n", pins: changes });
         }
     }
     return pins;
 }
 
 /**
- * @param {TestedRemoval[]} removals
+ * @param {(Removal & { testCommand: string })[]} removals
+ * @param {{ sharded?: boolean; incomplete?: boolean }} options
  */
-export function pullRequestBody(removals) {
+export function pullRequestBody(removals, { sharded = false, incomplete = false } = {}) {
     const lines = [
         "Automated removal of declarations now bundled by their npm packages.",
         "Generated by [.github/workflows/remove-bundled-types.yml](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/.github/workflows/remove-bundled-types.yml).",
@@ -594,42 +625,74 @@ export function pullRequestBody(removals) {
     return [
         ...lines,
         "",
-        "Each removal commit passed DT's affected-package tests against its parent, including any downstream dependency pins.",
+        sharded
+            ? "Each removal passed DT's affected-package tests on its own commit, including any downstream dependency pins. Removals were validated in parallel shards and were not tested together, so this PR's CI checks the combined change."
+            : "Each removal commit passed DT's affected-package tests against its parent, including any downstream dependency pins.",
+        ...(incomplete
+            ? [
+                "",
+                "Some validation shards did not finish, so their remaining candidates are not included; a later run will retry them.",
+            ]
+            : []),
         "",
     ].join("\n");
 }
 
-/**
- * @param {string} repoRoot
- * @param {typeof fetch} fetcher
- * @param {string | undefined} pnpmPath
- * @param {readonly string[] | undefined} packageNames
- */
-export async function main(
-    repoRoot = root,
-    fetcher = npmFetch,
-    pnpmPath = process.env.npm_execpath,
-    packageNames = undefined,
-) {
+/** @param {string} repoRoot */
+function assertCleanWorkingTree(repoRoot) {
     const status = execFileSync("git", ["status", "--porcelain"], { cwd: repoRoot, encoding: "utf8" });
     if (status.trim()) {
         throw new Error("Removing bundled types requires a clean working tree");
     }
+}
+
+/**
+ * Commits each removal that passes DT's affected-package tests and rolls back the rest.
+ * @param {string} repoRoot
+ * @param {typeof fetch} fetcher
+ * @param {string | undefined} pnpmPath
+ * @param {readonly string[] | undefined} packageNames
+ * @param {(removals: TestedRemoval[]) => void} onValidated Called after each successful removal.
+ */
+export async function validateRemovals(
+    repoRoot = root,
+    fetcher = npmFetch,
+    pnpmPath = process.env.npm_execpath,
+    packageNames = undefined,
+    onValidated = () => {},
+) {
+    assertCleanWorkingTree(repoRoot);
 
     // Finish all registry checks before changing the checkout.
     const removals = await findRemovals(repoRoot, fetcher, { packageNames });
     if (!removals.length) {
         console.error("No packages to remove");
-        return undefined;
+        return [];
     }
     if (!pnpmPath) {
         throw new Error("Run this script with pnpm run remove-bundled-types");
     }
     /** @type {TestedRemoval[]} */
     const testedRemovals = [];
+    let installFailures = 0;
+    /** @param {Removal} removal */
+    const install = removal => {
+        if (runPnpm(repoRoot, pnpmPath, ["install"], true)) {
+            installFailures = 0;
+            return true;
+        }
+        // A removal can make dependents resolve uninstallable npm versions, but repeated failures are environmental.
+        if (++installFailures >= 3) {
+            throw new Error(`pnpm install failed for ${installFailures} consecutive removals`);
+        }
+        console.error(`Skipping @types/${removal.typingsPackageName}: pnpm install failed`);
+        return false;
+    };
     for (const removal of removals) {
         console.error(
-            `Removing @types/${removal.typingsPackageName}: ${removal.libraryName}@${removal.asOfVersion} bundles types`,
+            `Removing @types/${removal.typingsPackageName}: ${removal.libraryName}@${removal.asOfVersion} bundles types (${
+                freeSpace(repoRoot)
+            })`,
         );
         /** @type {import("node:child_process").ExecFileSyncOptions} */
         const options = { cwd: repoRoot, stdio: ["ignore", 2, 2] };
@@ -645,30 +708,29 @@ export async function main(
         let validated = false;
         try {
             runPnpm(repoRoot, pnpmPath, notNeededArgs(removal));
-            runPnpm(repoRoot, pnpmPath, ["install"]);
+            if (!install(removal)) {
+                continue;
+            }
             execFileSync("git", ["add", "--", ...changedFiles], options);
-            execFileSync(
-                "git",
-                [
-                    "commit",
-                    "-m",
-                    `Remove @types/${removal.typingsPackageName}; ${removal.libraryName} now bundles types`,
-                ],
-                options,
-            );
+            execFileSync("git", ["commit", "-m", commitMessage(removal)], options);
             committed = true;
             let tests = runAffectedTests(repoRoot, pnpmPath, reportPath, base);
+            /** @type {Pin[]} */
+            let pins = [];
             if (!tests.passed) {
-                const pins = await dependencyPins(repoRoot, tests.failures, removal, fetcher);
-                for (const pin of pins) {
-                    changedFiles.add(pin.file);
-                    writeFileSync(join(repoRoot, pin.file), pin.content, "utf8");
+                const pinnedFiles = await dependencyPins(repoRoot, tests.failures, removal, fetcher);
+                for (const pinned of pinnedFiles) {
+                    changedFiles.add(pinned.file);
+                    writeFileSync(join(repoRoot, pinned.file), pinned.content, "utf8");
                 }
-                if (pins.length) {
-                    runPnpm(repoRoot, pnpmPath, ["install"]);
-                    execFileSync("git", ["add", "--", ...pins.map(pin => pin.file)], options);
+                if (pinnedFiles.length) {
+                    if (!install(removal)) {
+                        continue;
+                    }
+                    execFileSync("git", ["add", "--", ...pinnedFiles.map(pinned => pinned.file)], options);
                     execFileSync("git", ["commit", "--amend", "--no-edit"], options);
                 }
+                pins = pinnedFiles.flatMap(pinned => pinned.pins);
                 tests = runAffectedTests(repoRoot, pnpmPath, reportPath, base);
             }
             if (!tests.passed) {
@@ -678,7 +740,8 @@ export async function main(
                 continue;
             }
             validated = true;
-            testedRemovals.push({ ...removal, testCommand: tests.command });
+            testedRemovals.push({ ...removal, testCommand: tests.command, pins });
+            onValidated(testedRemovals);
         } finally {
             try {
                 if (!validated) {
@@ -698,9 +761,73 @@ export async function main(
     }
     if (!testedRemovals.length) {
         console.error("No removals passed DT validation");
-        return undefined;
     }
-    return pullRequestBody(testedRemovals);
+    return testedRemovals;
+}
+
+/**
+ * @param {string} repoRoot
+ * @param {typeof fetch} fetcher
+ * @param {string | undefined} pnpmPath
+ * @param {readonly string[] | undefined} packageNames
+ */
+export async function main(
+    repoRoot = root,
+    fetcher = npmFetch,
+    pnpmPath = process.env.npm_execpath,
+    packageNames = undefined,
+) {
+    const removals = await validateRemovals(repoRoot, fetcher, pnpmPath, packageNames);
+    return removals.length ? pullRequestBody(removals) : undefined;
+}
+
+/** @param {Removal} removal */
+function commitMessage({ typingsPackageName, libraryName }) {
+    return `Remove @types/${typingsPackageName}; ${libraryName} now bundles types`;
+}
+
+/**
+ * Recreates removals validated in separate shards as one commit per removal, without retesting.
+ * Regenerating each removal with not-needed avoids conflicts in notNeededPackages.json and attw.json.
+ * @param {string} repoRoot
+ * @param {string | undefined} pnpmPath
+ * @param {TestedRemoval[]} removals
+ */
+export function applyRemovals(repoRoot, pnpmPath, removals) {
+    assertCleanWorkingTree(repoRoot);
+    if (!removals.length) {
+        console.error("No validated removals to apply");
+        return;
+    }
+    if (!pnpmPath) {
+        throw new Error("Run this script with pnpm run remove-bundled-types");
+    }
+    /** @type {import("node:child_process").ExecFileSyncOptions} */
+    const options = { cwd: repoRoot, stdio: ["ignore", 2, 2] };
+    for (const removal of removals) {
+        console.error(`Applying validated removal of @types/${removal.typingsPackageName}`);
+        runPnpm(repoRoot, pnpmPath, notNeededArgs(removal));
+        const changedFiles = [join("types", removal.typingsPackageName), "notNeededPackages.json", "attw.json"];
+        const typesName = `@types/${removal.typingsPackageName}`;
+        for (const pin of removal.pins) {
+            const file = join(...pin.file.split("/"));
+            if (!existsSync(join(repoRoot, file))) {
+                console.error(`Skipping ${typesName} pin in ${pin.file}: the package was removed`);
+                continue;
+            }
+            const metadata = JSON.parse(readFileSync(join(repoRoot, file), "utf8"));
+            const dependencies = isRecord(metadata) ? metadata[pin.group] : undefined;
+            if (!isRecord(dependencies) || !Object.hasOwn(dependencies, typesName)) {
+                throw new Error(`Cannot pin ${typesName}: ${pin.file} has no ${pin.group} entry for it`);
+            }
+            dependencies[typesName] = pin.version;
+            writeFileSync(join(repoRoot, file), JSON.stringify(metadata, undefined, 4) + "\n", "utf8");
+            console.error(`Pinning ${typesName} to ${pin.version} in ${pin.file} (${pin.group})`);
+            changedFiles.push(file);
+        }
+        execFileSync("git", ["add", "--", ...changedFiles], options);
+        execFileSync("git", ["commit", "-m", commitMessage(removal)], options);
+    }
 }
 
 /**
@@ -746,6 +873,105 @@ function readCandidates(directory, commit, allowPartial = false) {
 }
 
 /**
+ * @param {unknown} value
+ * @returns {value is TestedRemoval}
+ */
+function isTestedRemoval(value) {
+    return isRecord(value)
+        && typeof value.typingsPackageName === "string" && /^[a-z0-9][a-z0-9._-]*$/.test(value.typingsPackageName)
+        && value.libraryName === libraryNameFor(value.typingsPackageName)
+        && typeof value.asOfVersion === "string" && valid(value.asOfVersion) !== null
+        && typeof value.testCommand === "string"
+        && Array.isArray(value.pins)
+        && value.pins.every(pin =>
+            isRecord(pin)
+            && typeof pin.file === "string" && /^types\/(?:[a-z0-9][a-z0-9._-]*\/)+package\.json$/.test(pin.file)
+            && typeof pin.group === "string" && dependencyGroups.includes(pin.group)
+            && typeof pin.version === "string" && valid(pin.version) !== null
+        );
+}
+
+/**
+ * @param {string} directory
+ * @param {string} commit
+ * @param {boolean} allowPartial
+ */
+function readValidated(directory, commit, allowPartial = false) {
+    const files = readdirSync(directory, { withFileTypes: true })
+        .filter(entry => entry.isFile() && entry.name.endsWith(".json"));
+    const indices = new Set();
+    /** @type {Map<string, TestedRemoval>} */
+    const removals = new Map();
+    let shardCount;
+    let incomplete = false;
+    for (const file of files) {
+        const result = JSON.parse(readFileSync(join(directory, file.name), "utf8"));
+        if (
+            !isRecord(result) || result.commit !== commit
+            || typeof result.shardCount !== "number" || !Number.isSafeInteger(result.shardCount)
+            || result.shardCount < 1
+            || typeof result.shardIndex !== "number" || !Number.isSafeInteger(result.shardIndex)
+            || result.shardIndex < 0 || result.shardIndex >= result.shardCount
+            || typeof result.complete !== "boolean"
+            || !Array.isArray(result.removals) || !result.removals.every(isTestedRemoval)
+        ) {
+            throw new Error(`Invalid validation result or mismatched checkout: ${file.name}`);
+        }
+        shardCount ??= result.shardCount;
+        if (result.shardCount !== shardCount || indices.has(result.shardIndex)) {
+            throw new Error(`Inconsistent or duplicate validation shard: ${file.name}`);
+        }
+        indices.add(result.shardIndex);
+        if (!result.complete) {
+            console.error(
+                `Validation shard ${
+                    result.shardIndex + 1
+                }/${shardCount} did not finish; using its ${result.removals.length} validated removals`,
+            );
+            incomplete = true;
+        }
+        for (const removal of result.removals) {
+            if (removals.has(removal.typingsPackageName)) {
+                throw new Error(`Duplicate package in validation results: ${removal.typingsPackageName}`);
+            }
+            removals.set(removal.typingsPackageName, removal);
+        }
+    }
+    if (shardCount === undefined) {
+        throw new Error("Missing validation shard results");
+    }
+    if (indices.size !== shardCount) {
+        console.error(`Missing results from ${shardCount - indices.size} of ${shardCount} validation shards`);
+        incomplete = true;
+    }
+    if (incomplete && !allowPartial) {
+        throw new Error("Missing or incomplete validation shard results");
+    }
+    return {
+        removals: [...removals.values()].sort((a, b) =>
+            a.typingsPackageName < b.typingsPackageName ? -1 : a.typingsPackageName > b.typingsPackageName ? 1 : 0
+        ),
+        incomplete,
+    };
+}
+
+/**
+ * @param {string | undefined} index
+ * @param {string | undefined} count
+ */
+function parseShard(index, count) {
+    const shardIndex = Number(index ?? 0);
+    const shardCount = Number(count ?? 1);
+    if (
+        !Number.isSafeInteger(shardCount) || shardCount < 1
+        || !Number.isSafeInteger(shardIndex) || shardIndex < 0 || shardIndex >= shardCount
+    ) {
+        throw new Error("Expected 0 <= shardIndex < shardCount with a positive integer shardCount");
+    }
+    return { shardIndex, shardCount };
+}
+
+/**
  * @param {string[]} args
  * @param {string} repoRoot
  * @param {typeof fetch} fetcher
@@ -764,6 +990,8 @@ export async function runCli(
             "shard-index": { type: "string" },
             "shard-count": { type: "string" },
             candidates: { type: "string" },
+            results: { type: "string" },
+            apply: { type: "string" },
             "allow-partial": { type: "boolean" },
             cache: { type: "string" },
         },
@@ -771,19 +999,31 @@ export async function runCli(
     if (values.candidates !== undefined && !values.candidates.trim()) {
         throw new Error("--candidates requires a non-empty directory path");
     }
-    if (values.scan && values.candidates !== undefined) {
-        throw new Error("--scan and --candidates cannot be combined");
+    if (values.apply !== undefined && !values.apply.trim()) {
+        throw new Error("--apply requires a non-empty directory path");
     }
-    if (values["allow-partial"] && values.candidates === undefined) {
-        throw new Error("--allow-partial requires --candidates");
+    if (values.results !== undefined && !values.results.trim()) {
+        throw new Error("--results requires a non-empty file path");
+    }
+    if ([values.scan, values.candidates !== undefined, values.apply !== undefined].filter(Boolean).length > 1) {
+        throw new Error("--scan, --candidates and --apply cannot be combined");
+    }
+    if (values["allow-partial"] && values.candidates === undefined && values.apply === undefined) {
+        throw new Error("--allow-partial requires --candidates or --apply");
+    }
+    if (values.results !== undefined && values.candidates === undefined) {
+        throw new Error("--results requires --candidates");
+    }
+    if (values.cache !== undefined && !values.scan) {
+        throw new Error("--cache requires --scan");
     }
     if (
-        !values.scan
-        && (values.cache !== undefined || values["shard-index"] !== undefined || values["shard-count"] !== undefined)
+        !values.scan && values.results === undefined
+        && (values["shard-index"] !== undefined || values["shard-count"] !== undefined)
     ) {
-        throw new Error("Cache and shard options require --scan");
+        throw new Error("Shard options require --scan or --results");
     }
-    if (values.scan || values.candidates !== undefined) {
+    if (values.scan || values.candidates !== undefined || values.apply !== undefined) {
         const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).trim();
         if (values.scan) {
             const shardIndex = Number(values["shard-index"] ?? 0);
@@ -797,13 +1037,46 @@ export async function runCli(
                 packages: removals.map(removal => removal.typingsPackageName),
             });
         }
+        if (values.apply !== undefined) {
+            const { removals, incomplete } = readValidated(values.apply, commit, values["allow-partial"]);
+            applyRemovals(repoRoot, pnpmPath, removals);
+            return removals.length ? pullRequestBody(removals, { sharded: true, incomplete }) : undefined;
+        }
         if (values.candidates !== undefined) {
-            return main(
+            const candidates = readCandidates(values.candidates, commit, values["allow-partial"]);
+            if (values.results === undefined) {
+                return main(repoRoot, fetcher, pnpmPath, candidates);
+            }
+            const results = values.results;
+            const { shardIndex, shardCount } = parseShard(values["shard-index"], values["shard-count"]);
+            const shardCandidates = candidates.filter((_, index) => index % shardCount === shardIndex);
+            // Rewrite the results after every validated removal so a failed shard still contributes its progress.
+            /**
+             * @param {TestedRemoval[]} removals
+             * @param {boolean} complete
+             */
+            const write = (removals, complete) => {
+                writeFileSync(
+                    `${results}.tmp`,
+                    JSON.stringify({ commit, shardIndex, shardCount, complete, removals }, undefined, 4) + "\n",
+                );
+                renameSync(`${results}.tmp`, results);
+            };
+            write([], false);
+            console.error(
+                `Validating ${shardCandidates.length} of ${candidates.length} candidates (shard ${
+                    shardIndex + 1
+                }/${shardCount})`,
+            );
+            const removals = await validateRemovals(
                 repoRoot,
                 fetcher,
                 pnpmPath,
-                readCandidates(values.candidates, commit, values["allow-partial"]),
+                shardCandidates,
+                validated => write(validated, false),
             );
+            write(removals, true);
+            return undefined;
         }
     }
     return main(repoRoot, fetcher, pnpmPath);
