@@ -144,6 +144,10 @@ jobs:
         run: |
           git config user.email "290192711+typescript-automation[bot]@users.noreply.github.com"
           git config user.name "typescript-automation[bot]"
+          # create-pull-request ignores commits made before a detached HEAD, so commit on a local master branch.
+          # It resets that branch to origin/master and opens the pull request from the commits made here.
+          git fetch --no-tags --depth=1 origin master:refs/remotes/origin/master
+          git switch --force-create master
           pnpm --silent run remove-bundled-types --apply "$RUNNER_TEMP/bundled-types-validated" --allow-partial > "$RUNNER_TEMP/comment.md"
           if [ -s "$RUNNER_TEMP/comment.md" ]; then
             echo "has-removals=true" >> "$GITHUB_OUTPUT"
