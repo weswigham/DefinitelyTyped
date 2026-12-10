@@ -7371,6 +7371,10 @@
             "libraryName": "react-native-auth0",
             "asOfVersion": "3.0.0"
         },
+        "react-native-autocomplete-input": {
+            "libraryName": "react-native-autocomplete-input",
+            "asOfVersion": "5.5.6"
+        },
         "react-native-calendars": {
             "libraryName": "react-native-calendars",
             "asOfVersion": "1.1267.0"
