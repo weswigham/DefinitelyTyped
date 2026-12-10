@@ -10023,6 +10023,10 @@
             "libraryName": "yawn-yaml",
             "asOfVersion": "2.0.0"
         },
+        "yayson": {
+            "libraryName": "yayson",
+            "asOfVersion": "4.4.0"
+        },
         "year-days": {
             "libraryName": "year-days",
             "asOfVersion": "3.0.0"
