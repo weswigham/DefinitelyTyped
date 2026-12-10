@@ -3561,6 +3561,10 @@
             "libraryName": "httpsnippet",
             "asOfVersion": "3.0.1"
         },
+        "human-format": {
+            "libraryName": "human-format",
+            "asOfVersion": "1.4.0"
+        },
         "human-interval": {
             "libraryName": "human-interval",
             "asOfVersion": "2.0.1"
