@@ -293,7 +293,6 @@
         "yargs-parser/v20",
         "yargs/v16",
         "yargs/v16",
-        "youtube-player",
-        "zumly"
+        "youtube-player"
     ]
 }
