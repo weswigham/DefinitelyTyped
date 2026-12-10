@@ -8327,6 +8327,10 @@
             "libraryName": "simplebar",
             "asOfVersion": "5.3.3"
         },
+        "simpleheat": {
+            "libraryName": "simpleheat",
+            "asOfVersion": "1.0.0"
+        },
         "sindresorhus__class-names": {
             "libraryName": "@sindresorhus/class-names",
             "asOfVersion": "1.1.0"
