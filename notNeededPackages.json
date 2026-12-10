@@ -8395,6 +8395,10 @@
             "libraryName": "slice-ansi",
             "asOfVersion": "7.1.0"
         },
+        "slickgrid": {
+            "libraryName": "slickgrid",
+            "asOfVersion": "6.0.0"
+        },
         "slonik": {
             "libraryName": "slonik",
             "asOfVersion": "23.0.0"
