@@ -8787,6 +8787,10 @@
             "libraryName": "styletron-engine-monolithic",
             "asOfVersion": "1.0.0"
         },
+        "styletron-react": {
+            "libraryName": "styletron-react",
+            "asOfVersion": "6.1.1"
+        },
         "subsume": {
             "libraryName": "subsume",
             "asOfVersion": "2.1.0"
