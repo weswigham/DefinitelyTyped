@@ -9459,6 +9459,10 @@
             "libraryName": "vite-plugin-react-control-statements",
             "asOfVersion": "0.0.1"
         },
+        "vscode-windows-registry": {
+            "libraryName": "vscode-windows-registry",
+            "asOfVersion": "1.0.4"
+        },
         "vso-node-api": {
             "libraryName": "vso-node-api",
             "asOfVersion": "4.0.0"
