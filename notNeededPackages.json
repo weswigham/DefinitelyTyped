@@ -9227,6 +9227,10 @@
             "libraryName": "typescript-services",
             "asOfVersion": "2.0.0"
         },
+        "typopo": {
+            "libraryName": "typopo",
+            "asOfVersion": "3.2.0"
+        },
         "ua-string": {
             "libraryName": "ua-string",
             "asOfVersion": "3.0.0"
