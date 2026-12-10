@@ -8167,6 +8167,10 @@
             "libraryName": "screenshot-desktop",
             "asOfVersion": "1.15.8"
         },
+        "screeps-profiler": {
+            "libraryName": "screeps-profiler",
+            "asOfVersion": "3.1.0"
+        },
         "scrypt-js": {
             "libraryName": "scrypt-js",
             "asOfVersion": "3.0.1"
