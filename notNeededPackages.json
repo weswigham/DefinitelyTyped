@@ -7563,6 +7563,10 @@
             "libraryName": "react-native-webrtc",
             "asOfVersion": "1.100.0"
         },
+        "react-native-wheel-pick": {
+            "libraryName": "react-native-wheel-pick",
+            "asOfVersion": "1.2.8"
+        },
         "react-navigation": {
             "libraryName": "react-navigation",
             "asOfVersion": "3.4.0"
