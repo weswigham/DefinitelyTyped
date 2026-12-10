@@ -8831,6 +8831,10 @@
             "libraryName": "@survicate/react-native-survicate",
             "asOfVersion": "4.0.0"
         },
+        "svelte-leafletjs": {
+            "libraryName": "svelte-leafletjs",
+            "asOfVersion": "2.0.0"
+        },
         "svelte-range-slider-pips": {
             "libraryName": "svelte-range-slider-pips",
             "asOfVersion": "3.0.0"
