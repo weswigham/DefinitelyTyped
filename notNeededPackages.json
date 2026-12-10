@@ -3721,6 +3721,10 @@
             "libraryName": "ink-spinner",
             "asOfVersion": "5.0.0"
         },
+        "ink-table": {
+            "libraryName": "ink-table",
+            "asOfVersion": "3.1.0"
+        },
         "inquirer": {
             "libraryName": "inquirer",
             "asOfVersion": "10.0.0"
