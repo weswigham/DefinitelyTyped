@@ -9027,6 +9027,10 @@
             "libraryName": "text-clipper",
             "asOfVersion": "1.3.0"
         },
+        "textdiff-create": {
+            "libraryName": "textdiff-create",
+            "asOfVersion": "1.2.0"
+        },
         "textextensions": {
             "libraryName": "textextensions",
             "asOfVersion": "5.0.0"
