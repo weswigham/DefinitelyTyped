@@ -760,6 +760,10 @@
             "libraryName": "@carbon/colors",
             "asOfVersion": "11.63.0"
         },
+        "carbon__elements": {
+            "libraryName": "@carbon/elements",
+            "asOfVersion": "11.103.0"
+        },
         "carbon__feature-flags": {
             "libraryName": "@carbon/feature-flags",
             "asOfVersion": "1.1.0"
