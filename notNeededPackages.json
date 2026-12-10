@@ -3729,6 +3729,10 @@
             "libraryName": "ink-testing-library",
             "asOfVersion": "4.0.0"
         },
+        "ink-text-input": {
+            "libraryName": "ink-text-input",
+            "asOfVersion": "6.0.0"
+        },
         "inquirer": {
             "libraryName": "inquirer",
             "asOfVersion": "10.0.0"
