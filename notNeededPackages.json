@@ -7379,6 +7379,10 @@
             "libraryName": "react-native-calendars",
             "asOfVersion": "1.1267.0"
         },
+        "react-native-channel-plugin": {
+            "libraryName": "react-native-channel-plugin",
+            "asOfVersion": "0.13.10"
+        },
         "react-native-collapsible": {
             "libraryName": "react-native-collapsible",
             "asOfVersion": "0.11.0"
