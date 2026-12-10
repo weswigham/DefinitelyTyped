@@ -7187,6 +7187,10 @@
             "libraryName": "react-easy-crop",
             "asOfVersion": "2.0.0"
         },
+        "react-edit-text": {
+            "libraryName": "react-edit-text",
+            "asOfVersion": "6.0.0"
+        },
         "react-editext": {
             "libraryName": "react-editext",
             "asOfVersion": "4.0.0"
