@@ -7111,6 +7111,10 @@
             "libraryName": "react-component-benchmark",
             "asOfVersion": "2.0.0"
         },
+        "react-confirm": {
+            "libraryName": "react-confirm",
+            "asOfVersion": "0.5.0"
+        },
         "react-content-loader": {
             "libraryName": "react-content-loader",
             "asOfVersion": "4.0.0"
