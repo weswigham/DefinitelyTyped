@@ -7275,6 +7275,10 @@
             "libraryName": "react-inlinesvg",
             "asOfVersion": "1.0.0"
         },
+        "react-inner-image-zoom": {
+            "libraryName": "react-inner-image-zoom",
+            "asOfVersion": "4.0.2"
+        },
         "react-inspector": {
             "libraryName": "react-inspector",
             "asOfVersion": "6.0.1"
