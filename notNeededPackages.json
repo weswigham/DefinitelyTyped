@@ -6611,6 +6611,10 @@
             "libraryName": "pretty-ms",
             "asOfVersion": "5.0.0"
         },
+        "pretty-quick": {
+            "libraryName": "pretty-quick",
+            "asOfVersion": "4.2.2"
+        },
         "printf": {
             "libraryName": "printf",
             "asOfVersion": "0.3.0"
