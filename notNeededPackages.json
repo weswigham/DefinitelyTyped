@@ -6731,6 +6731,10 @@
             "libraryName": "ps-list",
             "asOfVersion": "6.2.1"
         },
+        "psd": {
+            "libraryName": "psd",
+            "asOfVersion": "4.2.0"
+        },
         "pseudo-localization": {
             "libraryName": "pseudo-localization",
             "asOfVersion": "2.3.7"
