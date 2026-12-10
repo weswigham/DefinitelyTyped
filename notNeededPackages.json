@@ -4637,6 +4637,10 @@
             "libraryName": "levenshtein-edit-distance",
             "asOfVersion": "3.0.0"
         },
+        "lgtv2": {
+            "libraryName": "lgtv2",
+            "asOfVersion": "2.1.1"
+        },
         "libarchive.js": {
             "libraryName": "libarchive.js",
             "asOfVersion": "2.0.1"
