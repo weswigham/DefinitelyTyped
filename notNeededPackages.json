@@ -6523,6 +6523,10 @@
             "libraryName": "positive-zero",
             "asOfVersion": "3.0.0"
         },
+        "post-robot": {
+            "libraryName": "post-robot",
+            "asOfVersion": "12.2.1"
+        },
         "postcss-calc": {
             "libraryName": "postcss-calc",
             "asOfVersion": "8.2.0"
