@@ -5481,6 +5481,10 @@
             "libraryName": "mongoose-geojson-schema",
             "asOfVersion": "3.0.0"
         },
+        "mongoose-lean-virtuals": {
+            "libraryName": "mongoose-lean-virtuals",
+            "asOfVersion": "2.1.0"
+        },
         "mongoose-paginate-v2": {
             "libraryName": "mongoose-paginate-v2",
             "asOfVersion": "1.6.0"
