@@ -2369,6 +2369,10 @@
             "libraryName": "euclidean-rhythms",
             "asOfVersion": "3.0.0"
         },
+        "event-calendar__core": {
+            "libraryName": "@event-calendar/core",
+            "asOfVersion": "5.23.0"
+        },
         "event-hooks-webpack-plugin": {
             "libraryName": "event-hooks-webpack-plugin",
             "asOfVersion": "3.0.0"
