@@ -8275,6 +8275,10 @@
             "libraryName": "shevyjs",
             "asOfVersion": "2.0.0"
         },
+        "shippo": {
+            "libraryName": "shippo",
+            "asOfVersion": "2.19.1"
+        },
         "shorten-repo-url": {
             "libraryName": "shorten-repo-url",
             "asOfVersion": "1.5.1"
