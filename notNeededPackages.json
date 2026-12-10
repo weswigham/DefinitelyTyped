@@ -8171,6 +8171,10 @@
             "libraryName": "screeps-profiler",
             "asOfVersion": "3.1.0"
         },
+        "scrivito": {
+            "libraryName": "scrivito",
+            "asOfVersion": "1.65.0"
+        },
         "scrypt-js": {
             "libraryName": "scrypt-js",
             "asOfVersion": "3.0.1"
