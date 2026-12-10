@@ -1769,6 +1769,10 @@
             "libraryName": "date-fns",
             "asOfVersion": "2.6.0"
         },
+        "daterangepicker": {
+            "libraryName": "daterangepicker",
+            "asOfVersion": "4.0.2"
+        },
         "dayzed": {
             "libraryName": "dayzed",
             "asOfVersion": "3.2.0"
