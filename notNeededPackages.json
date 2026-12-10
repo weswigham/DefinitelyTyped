@@ -9703,6 +9703,10 @@
             "libraryName": "@wordpress/blob",
             "asOfVersion": "2.8.0"
         },
+        "wordpress__block-library": {
+            "libraryName": "@wordpress/block-library",
+            "asOfVersion": "12.3.0"
+        },
         "wordpress__block-serialization-default-parser": {
             "libraryName": "@wordpress/block-serialization-default-parser",
             "asOfVersion": "4.17.0"
