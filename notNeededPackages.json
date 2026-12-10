@@ -6543,6 +6543,10 @@
             "libraryName": "postcss-focus-within",
             "asOfVersion": "5.0.1"
         },
+        "postcss-gap-properties": {
+            "libraryName": "postcss-gap-properties",
+            "asOfVersion": "7.0.0"
+        },
         "postcss-load-config": {
             "libraryName": "postcss-load-config",
             "asOfVersion": "3.0.1"
