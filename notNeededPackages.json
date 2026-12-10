@@ -4917,6 +4917,10 @@
             "libraryName": "@mapbox/sphericalmercator",
             "asOfVersion": "2.0.2"
         },
+        "mapbox__tilebelt": {
+            "libraryName": "@mapbox/tilebelt",
+            "asOfVersion": "2.0.3"
+        },
         "mapbox__vector-tile": {
             "libraryName": "@mapbox/vector-tile",
             "asOfVersion": "2.0.0"
