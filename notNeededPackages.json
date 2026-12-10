@@ -10067,6 +10067,10 @@
             "libraryName": "z-schema",
             "asOfVersion": "3.24.0"
         },
+        "zalgo-promise": {
+            "libraryName": "zalgo-promise",
+            "asOfVersion": "3.0.1"
+        },
         "zapier-platform-core": {
             "libraryName": "zapier-platform-core",
             "asOfVersion": "6.1.1"
