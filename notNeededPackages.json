@@ -2069,6 +2069,10 @@
             "libraryName": "easy-xapi-supertest",
             "asOfVersion": "1.0.0"
         },
+        "easy-xapi-utils": {
+            "libraryName": "easy-xapi-utils",
+            "asOfVersion": "2.0.2"
+        },
         "easycaptchajs": {
             "libraryName": "easycaptchajs",
             "asOfVersion": "1.2.0"
