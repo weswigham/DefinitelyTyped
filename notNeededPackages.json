@@ -8175,6 +8175,10 @@
             "libraryName": "scrivito",
             "asOfVersion": "1.65.0"
         },
+        "scrollbooster": {
+            "libraryName": "scrollbooster",
+            "asOfVersion": "4.0.0"
+        },
         "scrypt-js": {
             "libraryName": "scrypt-js",
             "asOfVersion": "3.0.1"
