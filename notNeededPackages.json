@@ -8843,6 +8843,10 @@
             "libraryName": "@svg-maps/brazil",
             "asOfVersion": "2.0.0"
         },
+        "svg-maps__usa": {
+            "libraryName": "@svg-maps/usa",
+            "asOfVersion": "2.0.0"
+        },
         "svg-pan-zoom": {
             "libraryName": "svg-pan-zoom",
             "asOfVersion": "3.4.0"
