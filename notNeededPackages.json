@@ -6547,6 +6547,10 @@
             "libraryName": "postcss-gap-properties",
             "asOfVersion": "7.0.0"
         },
+        "postcss-html": {
+            "libraryName": "postcss-html",
+            "asOfVersion": "2.0.1"
+        },
         "postcss-load-config": {
             "libraryName": "postcss-load-config",
             "asOfVersion": "3.0.1"
