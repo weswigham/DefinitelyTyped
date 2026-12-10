@@ -10079,6 +10079,10 @@
             "libraryName": "zarinpal-checkout",
             "asOfVersion": "1.1.1"
         },
+        "zerobounce__zero-bounce-sdk": {
+            "libraryName": "@zerobounce/zero-bounce-sdk",
+            "asOfVersion": "5.1.1"
+        },
         "zeromq": {
             "libraryName": "zeromq",
             "asOfVersion": "6.0.0"
