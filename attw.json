@@ -126,7 +126,6 @@
         "html-minifier-terser",
         "html-to-text",
         "i18next-sprintf-postprocessor",
-        "ibm_db",
         "identicon.js",
         "image-blob-reduce",
         "imagemin-svgo",

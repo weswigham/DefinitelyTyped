@@ -3617,6 +3617,10 @@
             "libraryName": "iamport-react-native",
             "asOfVersion": "2.0.0"
         },
+        "ibm_db": {
+            "libraryName": "ibm_db",
+            "asOfVersion": "4.1.1"
+        },
         "icon-gen": {
             "libraryName": "icon-gen",
             "asOfVersion": "2.1.0"
