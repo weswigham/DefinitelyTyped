@@ -9159,6 +9159,10 @@
             "libraryName": "try-catch",
             "asOfVersion": "4.1.1"
         },
+        "ts-nameof": {
+            "libraryName": "ts-nameof",
+            "asOfVersion": "5.0.0"
+        },
         "ts3-nodejs-library": {
             "libraryName": "ts3-nodejs-library",
             "asOfVersion": "2.0.0"
