@@ -8779,6 +8779,10 @@
             "libraryName": "stylelint-webpack-plugin",
             "asOfVersion": "2.1.0"
         },
+        "styletron-engine-atomic": {
+            "libraryName": "styletron-engine-atomic",
+            "asOfVersion": "1.6.2"
+        },
         "subsume": {
             "libraryName": "subsume",
             "asOfVersion": "2.1.0"
