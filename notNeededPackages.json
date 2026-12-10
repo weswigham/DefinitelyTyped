@@ -10007,6 +10007,10 @@
             "libraryName": "yadda",
             "asOfVersion": "3.2.0"
         },
+        "yaireo__relative-time": {
+            "libraryName": "@yaireo/relative-time",
+            "asOfVersion": "1.1.0"
+        },
         "yallist": {
             "libraryName": "yallist",
             "asOfVersion": "5.0.0"
