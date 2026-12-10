@@ -792,6 +792,10 @@
             "libraryName": "@carbon/themes",
             "asOfVersion": "11.87.0"
         },
+        "carbon__type": {
+            "libraryName": "@carbon/type",
+            "asOfVersion": "11.72.0"
+        },
         "card-validator": {
             "libraryName": "card-validator",
             "asOfVersion": "7.0.1"
