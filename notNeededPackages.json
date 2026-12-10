@@ -4745,6 +4745,10 @@
             "libraryName": "locomotive-scroll",
             "asOfVersion": "5.0.1"
         },
+        "locutus": {
+            "libraryName": "locutus",
+            "asOfVersion": "3.0.36"
+        },
         "lodash-decorators": {
             "libraryName": "lodash-decorators",
             "asOfVersion": "4.0.0"

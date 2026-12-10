@@ -150,7 +150,6 @@
         "koa/v2",
         "kss",
         "leveldown",
-        "locutus",
         "mapbox__mapbox-sdk",
         "mapboxgl-spiderifier",
         "marv",
