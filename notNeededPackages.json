@@ -7331,6 +7331,10 @@
             "libraryName": "react-leaflet-markercluster",
             "asOfVersion": "4.2.1"
         },
+        "react-leaflet-pixi-overlay": {
+            "libraryName": "react-leaflet-pixi-overlay",
+            "asOfVersion": "4.0.3"
+        },
         "react-loader-spinner": {
             "libraryName": "react-loader-spinner",
             "asOfVersion": "4.0.0"
