@@ -6631,6 +6631,10 @@
             "libraryName": "promise-fn-retry",
             "asOfVersion": "2.1.1"
         },
+        "properties-reader": {
+            "libraryName": "properties-reader",
+            "asOfVersion": "3.0.1"
+        },
         "prosemirror-changeset": {
             "libraryName": "prosemirror-changeset",
             "asOfVersion": "2.2.0"
