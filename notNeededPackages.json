@@ -9519,6 +9519,10 @@
             "libraryName": "wallpaper",
             "asOfVersion": "4.3.0"
         },
+        "wampy": {
+            "libraryName": "wampy",
+            "asOfVersion": "8.1.0"
+        },
         "wanakana": {
             "libraryName": "wanakana",
             "asOfVersion": "5.3.0"
