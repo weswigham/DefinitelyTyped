@@ -7231,6 +7231,10 @@
             "libraryName": "react-ga",
             "asOfVersion": "2.3.0"
         },
+        "react-geocode": {
+            "libraryName": "react-geocode",
+            "asOfVersion": "2.0.1"
+        },
         "react-grid-layout": {
             "libraryName": "react-grid-layout",
             "asOfVersion": "2.1.0"
