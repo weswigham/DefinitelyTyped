@@ -8607,6 +8607,10 @@
             "libraryName": "@storefront-ui/vue",
             "asOfVersion": "2.0.0"
         },
+        "storybook-addon-jsx": {
+            "libraryName": "storybook-addon-jsx",
+            "asOfVersion": "7.3.14"
+        },
         "storybook__addon-a11y": {
             "libraryName": "@storybook/addon-a11y",
             "asOfVersion": "5.1.1"
