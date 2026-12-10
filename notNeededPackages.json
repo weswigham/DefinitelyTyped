@@ -4929,6 +4929,10 @@
             "libraryName": "maplibre-gl",
             "asOfVersion": "1.14.0"
         },
+        "maptalks": {
+            "libraryName": "maptalks",
+            "asOfVersion": "1.13.0"
+        },
         "maquette": {
             "libraryName": "maquette",
             "asOfVersion": "2.1.6"
