@@ -4089,6 +4089,10 @@
             "libraryName": "jasmine-expect",
             "asOfVersion": "3.8.1"
         },
+        "java": {
+            "libraryName": "java",
+            "asOfVersion": "0.19.0"
+        },
         "javascript-obfuscator": {
             "libraryName": "javascript-obfuscator",
             "asOfVersion": "0.17.0"
