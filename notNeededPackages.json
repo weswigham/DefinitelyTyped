@@ -5545,6 +5545,10 @@
             "libraryName": "multiaddr",
             "asOfVersion": "7.4.0"
         },
+        "multiavatar__multiavatar": {
+            "libraryName": "@multiavatar/multiavatar",
+            "asOfVersion": "1.0.7"
+        },
         "multibase": {
             "libraryName": "multibase",
             "asOfVersion": "3.1.0"
