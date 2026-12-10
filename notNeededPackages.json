@@ -8319,6 +8319,10 @@
             "libraryName": "simple-icons",
             "asOfVersion": "5.21.0"
         },
+        "simple-url-cache": {
+            "libraryName": "simple-url-cache",
+            "asOfVersion": "1.3.0"
+        },
         "simplebar": {
             "libraryName": "simplebar",
             "asOfVersion": "5.3.3"
