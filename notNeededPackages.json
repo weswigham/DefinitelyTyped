@@ -4325,6 +4325,10 @@
             "libraryName": "jspreadsheet-ce",
             "asOfVersion": "5.0.4"
         },
+        "jsprintmanager": {
+            "libraryName": "jsprintmanager",
+            "asOfVersion": "9.0.3"
+        },
         "jsrender": {
             "libraryName": "jsrender",
             "asOfVersion": "1.0.5"
