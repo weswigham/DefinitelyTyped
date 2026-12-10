@@ -8703,6 +8703,10 @@
             "libraryName": "stream-to-string",
             "asOfVersion": "1.2.0"
         },
+        "streamify-array": {
+            "libraryName": "streamify-array",
+            "asOfVersion": "2.0.0"
+        },
         "streamtest": {
             "libraryName": "streamtest",
             "asOfVersion": "3.0.0"
