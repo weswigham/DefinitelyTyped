@@ -7647,6 +7647,10 @@
             "libraryName": "react-share",
             "asOfVersion": "4.0.0"
         },
+        "react-show-more-text": {
+            "libraryName": "react-show-more-text",
+            "asOfVersion": "1.8.0"
+        },
         "react-sketchapp": {
             "libraryName": "react-sketchapp",
             "asOfVersion": "3.0.1"
