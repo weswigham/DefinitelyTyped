@@ -3141,6 +3141,10 @@
             "libraryName": "@google-cloud/datastore",
             "asOfVersion": "11.4.0"
         },
+        "google-cloud__kms": {
+            "libraryName": "@google-cloud/kms",
+            "asOfVersion": "6.5.0"
+        },
         "google-cloud__pubsub": {
             "libraryName": "@google-cloud/pubsub",
             "asOfVersion": "0.26.0"
