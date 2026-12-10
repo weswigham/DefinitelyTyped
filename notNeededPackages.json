@@ -6583,6 +6583,10 @@
             "libraryName": "preact-custom-element",
             "asOfVersion": "4.6.0"
         },
+        "precise": {
+            "libraryName": "precise",
+            "asOfVersion": "5.0.1"
+        },
         "preferred-pm": {
             "libraryName": "preferred-pm",
             "asOfVersion": "3.0.0"
