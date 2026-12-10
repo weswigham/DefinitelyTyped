@@ -8527,6 +8527,10 @@
             "libraryName": "split.js",
             "asOfVersion": "1.6.0"
         },
+        "splitpanes": {
+            "libraryName": "splitpanes",
+            "asOfVersion": "4.1.2"
+        },
         "spotify-web-api-js": {
             "libraryName": "spotify-web-api-js",
             "asOfVersion": "0.21.0"
