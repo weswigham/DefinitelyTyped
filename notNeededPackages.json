@@ -72,6 +72,10 @@
             "libraryName": "@aero/sanitizer",
             "asOfVersion": "1.3.2"
         },
+        "af-utils__react-virtual-headless": {
+            "libraryName": "@af-utils/react-virtual-headless",
+            "asOfVersion": "0.1.13"
+        },
         "ag-grid": {
             "libraryName": "ag-grid",
             "asOfVersion": "3.2.0"
@@ -332,6 +336,10 @@
             "libraryName": "aurelia-knockout",
             "asOfVersion": "2.1.0"
         },
+        "auth0-lock": {
+            "libraryName": "auth0-lock",
+            "asOfVersion": "15.0.2"
+        },
         "auto-bind": {
             "libraryName": "auto-bind",
             "asOfVersion": "2.1.0"
@@ -388,9 +396,21 @@
             "libraryName": "babel-plugin-tester",
             "asOfVersion": "11.0.0"
         },
+        "babel__helper-module-imports": {
+            "libraryName": "@babel/helper-module-imports",
+            "asOfVersion": "8.1.5"
+        },
+        "babel__helper-validator-identifier": {
+            "libraryName": "@babel/helper-validator-identifier",
+            "asOfVersion": "8.1.5"
+        },
         "babel__parser": {
             "libraryName": "@babel/parser",
             "asOfVersion": "7.1.0"
+        },
+        "babel__register": {
+            "libraryName": "@babel/register",
+            "asOfVersion": "8.1.5"
         },
         "babylonjs": {
             "libraryName": "babylonjs",
@@ -500,6 +520,10 @@
             "libraryName": "beeper",
             "asOfVersion": "2.0.0"
         },
+        "belter": {
+            "libraryName": "belter",
+            "asOfVersion": "3.0.1"
+        },
         "bem-cn": {
             "libraryName": "bem-cn",
             "asOfVersion": "3.0.0"
@@ -604,6 +628,10 @@
             "libraryName": "browser-image-compression",
             "asOfVersion": "1.0.7"
         },
+        "browser-or-node": {
+            "libraryName": "browser-or-node",
+            "asOfVersion": "3.0.0"
+        },
         "browserslist": {
             "libraryName": "browserslist",
             "asOfVersion": "4.15.0"
@@ -684,6 +712,10 @@
             "libraryName": "cachefactory",
             "asOfVersion": "3.0.0"
         },
+        "cadviewer": {
+            "libraryName": "cadviewer",
+            "asOfVersion": "12.33.3"
+        },
         "cal-heatmap": {
             "libraryName": "cal-heatmap",
             "asOfVersion": "4.0.0"
@@ -724,6 +756,14 @@
             "libraryName": "canvaskit-wasm",
             "asOfVersion": "0.18.1"
         },
+        "carbon__colors": {
+            "libraryName": "@carbon/colors",
+            "asOfVersion": "11.63.0"
+        },
+        "carbon__elements": {
+            "libraryName": "@carbon/elements",
+            "asOfVersion": "11.103.0"
+        },
         "carbon__feature-flags": {
             "libraryName": "@carbon/feature-flags",
             "asOfVersion": "1.1.0"
@@ -736,6 +776,10 @@
             "libraryName": "@carbon/icons-react",
             "asOfVersion": "11.29.0"
         },
+        "carbon__layout": {
+            "libraryName": "@carbon/layout",
+            "asOfVersion": "11.64.0"
+        },
         "carbon__motion": {
             "libraryName": "@carbon/motion",
             "asOfVersion": "11.44.0"
@@ -743,6 +787,14 @@
         "carbon__pictograms-react": {
             "libraryName": "@carbon/pictograms-react",
             "asOfVersion": "11.89.0"
+        },
+        "carbon__themes": {
+            "libraryName": "@carbon/themes",
+            "asOfVersion": "11.87.0"
+        },
+        "carbon__type": {
+            "libraryName": "@carbon/type",
+            "asOfVersion": "11.72.0"
         },
         "card-validator": {
             "libraryName": "card-validator",
@@ -839,6 +891,10 @@
         "chess.js": {
             "libraryName": "chess.js",
             "asOfVersion": "1.4.0"
+        },
+        "chmodr": {
+            "libraryName": "chmodr",
+            "asOfVersion": "2.0.2"
         },
         "chokidar": {
             "libraryName": "chokidar",
@@ -1236,6 +1292,10 @@
             "libraryName": "@commitlint/load",
             "asOfVersion": "9.0.0"
         },
+        "common-ancestor-path": {
+            "libraryName": "common-ancestor-path",
+            "asOfVersion": "2.0.0"
+        },
         "commons-validator-js": {
             "libraryName": "commons-validator-js",
             "asOfVersion": "1.0.1266"
@@ -1327,6 +1387,10 @@
         "contract-proxy-kit": {
             "libraryName": "contract-proxy-kit",
             "asOfVersion": "2.0.0"
+        },
+        "conventional-changelog": {
+            "libraryName": "conventional-changelog",
+            "asOfVersion": "8.1.3"
         },
         "conventional-changelog-preset-loader": {
             "libraryName": "conventional-changelog-preset-loader",
@@ -1444,6 +1508,10 @@
             "libraryName": "correlation-id",
             "asOfVersion": "5.0.0"
         },
+        "cose-js": {
+            "libraryName": "cose-js",
+            "asOfVersion": "0.10.0"
+        },
         "cosmiconfig": {
             "libraryName": "cosmiconfig",
             "asOfVersion": "6.0.0"
@@ -1520,6 +1588,10 @@
             "libraryName": "cropperjs",
             "asOfVersion": "1.3.0"
         },
+        "cross-domain-utils": {
+            "libraryName": "cross-domain-utils",
+            "asOfVersion": "4.0.2"
+        },
         "cross-platform-terminal-characters": {
             "libraryName": "cross-platform-terminal-characters",
             "asOfVersion": "3.1.0"
@@ -1543,6 +1615,10 @@
         "csrf": {
             "libraryName": "csrf",
             "asOfVersion": "3.1.0"
+        },
+        "css-declaration-sorter": {
+            "libraryName": "css-declaration-sorter",
+            "asOfVersion": "7.4.0"
         },
         "css-minimizer-webpack-plugin": {
             "libraryName": "css-minimizer-webpack-plugin",
@@ -1693,6 +1769,10 @@
             "libraryName": "date-fns",
             "asOfVersion": "2.6.0"
         },
+        "daterangepicker": {
+            "libraryName": "daterangepicker",
+            "asOfVersion": "4.0.2"
+        },
         "dayzed": {
             "libraryName": "dayzed",
             "asOfVersion": "3.2.0"
@@ -1732,6 +1812,10 @@
         "deepmerge": {
             "libraryName": "deepmerge",
             "asOfVersion": "2.2.0"
+        },
+        "defaults": {
+            "libraryName": "defaults",
+            "asOfVersion": "3.0.0"
         },
         "define-lazy-prop": {
             "libraryName": "define-lazy-prop",
@@ -1949,9 +2033,17 @@
             "libraryName": "dva",
             "asOfVersion": "1.1.0"
         },
+        "dwt": {
+            "libraryName": "dwt",
+            "asOfVersion": "19.5.1"
+        },
         "earcut": {
             "libraryName": "earcut",
             "asOfVersion": "3.2.4"
+        },
+        "easy-api-request": {
+            "libraryName": "easy-api-request",
+            "asOfVersion": "1.5.4"
         },
         "easy-rbac": {
             "libraryName": "easy-rbac",
@@ -1976,6 +2068,10 @@
         "easy-xapi-supertest": {
             "libraryName": "easy-xapi-supertest",
             "asOfVersion": "1.0.0"
+        },
+        "easy-xapi-utils": {
+            "libraryName": "easy-xapi-utils",
+            "asOfVersion": "2.0.2"
         },
         "easycaptchajs": {
             "libraryName": "easycaptchajs",
@@ -2104,6 +2200,14 @@
         "email-validator": {
             "libraryName": "email-validator",
             "asOfVersion": "1.0.6"
+        },
+        "ember-data__adapter": {
+            "libraryName": "@ember-data/adapter",
+            "asOfVersion": "5.9.1"
+        },
+        "ember-data__serializer": {
+            "libraryName": "@ember-data/serializer",
+            "asOfVersion": "5.9.1"
         },
         "ember-qunit": {
             "libraryName": "ember-qunit",
@@ -2245,6 +2349,10 @@
             "libraryName": "espree",
             "asOfVersion": "11.1.0"
         },
+        "esri-leaflet-geocoder": {
+            "libraryName": "esri-leaflet-geocoder",
+            "asOfVersion": "3.1.7"
+        },
         "eth-sig-util": {
             "libraryName": "eth-sig-util",
             "asOfVersion": "2.5.3"
@@ -2260,6 +2368,10 @@
         "euclidean-rhythms": {
             "libraryName": "euclidean-rhythms",
             "asOfVersion": "3.0.0"
+        },
+        "event-calendar__core": {
+            "libraryName": "@event-calendar/core",
+            "asOfVersion": "5.23.0"
         },
         "event-hooks-webpack-plugin": {
             "libraryName": "event-hooks-webpack-plugin",
@@ -2304,6 +2416,10 @@
         "expect": {
             "libraryName": "expect",
             "asOfVersion": "24.3.0"
+        },
+        "expect-puppeteer": {
+            "libraryName": "expect-puppeteer",
+            "asOfVersion": "11.0.0"
         },
         "expo": {
             "libraryName": "expo",
@@ -2553,6 +2669,10 @@
             "libraryName": "feedsub",
             "asOfVersion": "0.7.5"
         },
+        "feflow__cli": {
+            "libraryName": "@feflow/cli",
+            "asOfVersion": "0.27.1"
+        },
         "fetch-headers": {
             "libraryName": "fetch-headers",
             "asOfVersion": "3.0.0"
@@ -2600,6 +2720,10 @@
         "file-url": {
             "libraryName": "file-url",
             "asOfVersion": "3.0.0"
+        },
+        "filename-reserved-regex": {
+            "libraryName": "filename-reserved-regex",
+            "asOfVersion": "4.1.0"
         },
         "filenamify": {
             "libraryName": "filenamify",
@@ -2873,6 +2997,10 @@
             "libraryName": "geometric",
             "asOfVersion": "3.0.9"
         },
+        "gestalt": {
+            "libraryName": "gestalt",
+            "asOfVersion": "177.0.12"
+        },
         "gestalt-datepicker": {
             "libraryName": "gestalt-datepicker",
             "asOfVersion": "111.0.0"
@@ -2884,6 +3012,10 @@
         "get-emails": {
             "libraryName": "get-emails",
             "asOfVersion": "3.0.0"
+        },
+        "get-folder-size": {
+            "libraryName": "get-folder-size",
+            "asOfVersion": "5.0.0"
         },
         "get-port": {
             "libraryName": "get-port",
@@ -2920,6 +3052,10 @@
         "getopts": {
             "libraryName": "getopts",
             "asOfVersion": "2.1.0"
+        },
+        "ghost-storage-base": {
+            "libraryName": "ghost-storage-base",
+            "asOfVersion": "3.0.4"
         },
         "git-parse": {
             "libraryName": "git-parse",
@@ -2961,6 +3097,26 @@
             "libraryName": "gl-matrix",
             "asOfVersion": "3.2.0"
         },
+        "gl-react-dom": {
+            "libraryName": "gl-react-dom",
+            "asOfVersion": "6.0.0"
+        },
+        "gl-react-expo": {
+            "libraryName": "gl-react-expo",
+            "asOfVersion": "6.0.0"
+        },
+        "gl-react-headless": {
+            "libraryName": "gl-react-headless",
+            "asOfVersion": "6.0.0"
+        },
+        "gl-react-image": {
+            "libraryName": "gl-react-image",
+            "asOfVersion": "6.0.0"
+        },
+        "gl-react-native": {
+            "libraryName": "gl-react-native",
+            "asOfVersion": "6.0.0"
+        },
         "glob": {
             "libraryName": "glob",
             "asOfVersion": "9.0.0"
@@ -2980,6 +3136,14 @@
         "glur": {
             "libraryName": "glur",
             "asOfVersion": "2.0.0"
+        },
+        "google-cloud__datastore": {
+            "libraryName": "@google-cloud/datastore",
+            "asOfVersion": "11.4.0"
+        },
+        "google-cloud__kms": {
+            "libraryName": "@google-cloud/kms",
+            "asOfVersion": "6.5.0"
         },
         "google-cloud__pubsub": {
             "libraryName": "@google-cloud/pubsub",
@@ -3077,6 +3241,10 @@
             "libraryName": "gulp-replace",
             "asOfVersion": "1.1.0"
         },
+        "gulp-rev-all": {
+            "libraryName": "gulp-rev-all",
+            "asOfVersion": "5.1.0"
+        },
         "gulp-shell": {
             "libraryName": "gulp-shell",
             "asOfVersion": "0.7.0"
@@ -3084,6 +3252,10 @@
         "gulp-tslint": {
             "libraryName": "gulp-tslint",
             "asOfVersion": "4.2.0"
+        },
+        "gulp-ttf2woff2": {
+            "libraryName": "gulp-ttf2woff2",
+            "asOfVersion": "5.0.0"
         },
         "gulp-typedoc": {
             "libraryName": "gulp-typedoc",
@@ -3112,6 +3284,10 @@
         "hapi-auth-jwt2": {
             "libraryName": "hapi-auth-jwt2",
             "asOfVersion": "8.6.1"
+        },
+        "hapi-decorators": {
+            "libraryName": "hapi-decorators",
+            "asOfVersion": "2.0.0"
         },
         "hapi-pino": {
             "libraryName": "hapi-pino",
@@ -3301,6 +3477,10 @@
             "libraryName": "history",
             "asOfVersion": "5.0.0"
         },
+        "hls-parser": {
+            "libraryName": "hls-parser",
+            "asOfVersion": "0.16.2"
+        },
         "hls.js": {
             "libraryName": "hls.js",
             "asOfVersion": "1.0.0"
@@ -3316,6 +3496,10 @@
         "html-minifier-next": {
             "libraryName": "html-minifier-next",
             "asOfVersion": "4.1.0"
+        },
+        "html-parse-stringify": {
+            "libraryName": "html-parse-stringify",
+            "asOfVersion": "4.0.1"
         },
         "html-tag-names": {
             "libraryName": "html-tag-names",
@@ -3377,6 +3561,10 @@
             "libraryName": "httpsnippet",
             "asOfVersion": "3.0.1"
         },
+        "human-format": {
+            "libraryName": "human-format",
+            "asOfVersion": "1.4.0"
+        },
         "human-interval": {
             "libraryName": "human-interval",
             "asOfVersion": "2.0.1"
@@ -3385,6 +3573,10 @@
             "libraryName": "human-object-diff",
             "asOfVersion": "3.0.0"
         },
+        "humanize-ms": {
+            "libraryName": "humanize-ms",
+            "asOfVersion": "2.0.0"
+        },
         "humanize-string": {
             "libraryName": "humanize-string",
             "asOfVersion": "2.0.1"
@@ -3392,6 +3584,10 @@
         "humanize-url": {
             "libraryName": "humanize-url",
             "asOfVersion": "2.1.0"
+        },
+        "hyper-function-component": {
+            "libraryName": "hyper-function-component",
+            "asOfVersion": "2.3.6"
         },
         "i18n-js": {
             "libraryName": "i18n-js",
@@ -3421,6 +3617,10 @@
             "libraryName": "iamport-react-native",
             "asOfVersion": "2.0.0"
         },
+        "ibm_db": {
+            "libraryName": "ibm_db",
+            "asOfVersion": "4.1.1"
+        },
         "icon-gen": {
             "libraryName": "icon-gen",
             "asOfVersion": "2.1.0"
@@ -3428,6 +3628,10 @@
         "iconv-lite": {
             "libraryName": "iconv-lite",
             "asOfVersion": "0.4.14"
+        },
+        "idle-js": {
+            "libraryName": "idle-js",
+            "asOfVersion": "2.0.0"
         },
         "ids": {
             "libraryName": "ids",
@@ -3501,9 +3705,33 @@
             "libraryName": "ink",
             "asOfVersion": "2.0.2"
         },
+        "ink-big-text": {
+            "libraryName": "ink-big-text",
+            "asOfVersion": "2.0.0"
+        },
         "ink-divider": {
             "libraryName": "ink-divider",
             "asOfVersion": "2.3.2"
+        },
+        "ink-select-input": {
+            "libraryName": "ink-select-input",
+            "asOfVersion": "6.2.0"
+        },
+        "ink-spinner": {
+            "libraryName": "ink-spinner",
+            "asOfVersion": "5.0.0"
+        },
+        "ink-table": {
+            "libraryName": "ink-table",
+            "asOfVersion": "3.1.0"
+        },
+        "ink-testing-library": {
+            "libraryName": "ink-testing-library",
+            "asOfVersion": "4.0.0"
+        },
+        "ink-text-input": {
+            "libraryName": "ink-text-input",
+            "asOfVersion": "6.0.0"
         },
         "inquirer": {
             "libraryName": "inquirer",
@@ -3547,6 +3775,10 @@
         },
         "into-stream": {
             "libraryName": "into-stream",
+            "asOfVersion": "5.0.0"
+        },
+        "intrinsic-scale": {
+            "libraryName": "intrinsic-scale",
             "asOfVersion": "5.0.0"
         },
         "intro.js": {
@@ -3644,6 +3876,10 @@
         "is-compressed": {
             "libraryName": "is-compressed",
             "asOfVersion": "2.0.0"
+        },
+        "is-core-module": {
+            "libraryName": "is-core-module",
+            "asOfVersion": "2.18.0"
         },
         "is-date-object": {
             "libraryName": "is-date-object",
@@ -3797,13 +4033,25 @@
             "libraryName": "is-url-superb",
             "asOfVersion": "3.0.0"
         },
+        "is-valid-domain": {
+            "libraryName": "is-valid-domain",
+            "asOfVersion": "0.1.6"
+        },
         "is-weakref": {
             "libraryName": "is-weakref",
             "asOfVersion": "1.1.0"
         },
+        "isexe": {
+            "libraryName": "isexe",
+            "asOfVersion": "4.0.0"
+        },
         "ismobilejs": {
             "libraryName": "ismobilejs",
             "asOfVersion": "1.0.0"
+        },
+        "isomorphic-git__lightning-fs": {
+            "libraryName": "@isomorphic-git/lightning-fs",
+            "asOfVersion": "4.10.5"
         },
         "issue-regex": {
             "libraryName": "issue-regex",
@@ -3811,6 +4059,10 @@
         },
         "istextorbinary": {
             "libraryName": "istextorbinary",
+            "asOfVersion": "5.0.0"
+        },
+        "isurl": {
+            "libraryName": "isurl",
             "asOfVersion": "5.0.0"
         },
         "it-all": {
@@ -3825,9 +4077,21 @@
             "libraryName": "itowns",
             "asOfVersion": "2.46.0"
         },
+        "jabber": {
+            "libraryName": "jabber",
+            "asOfVersion": "1.6.0"
+        },
+        "jalaali-js": {
+            "libraryName": "jalaali-js",
+            "asOfVersion": "2.0.1"
+        },
         "jasmine-expect": {
             "libraryName": "jasmine-expect",
             "asOfVersion": "3.8.1"
+        },
+        "java": {
+            "libraryName": "java",
+            "asOfVersion": "0.19.0"
         },
         "javascript-obfuscator": {
             "libraryName": "javascript-obfuscator",
@@ -3836,6 +4100,10 @@
         "javascript-time-ago": {
             "libraryName": "javascript-time-ago",
             "asOfVersion": "2.5.0"
+        },
+        "jcanvas": {
+            "libraryName": "jcanvas",
+            "asOfVersion": "23.0.0"
         },
         "jdenticon": {
             "libraryName": "jdenticon",
@@ -3848,6 +4116,10 @@
         "jest-cucumber-fusion": {
             "libraryName": "jest-cucumber-fusion",
             "asOfVersion": "0.6.5"
+        },
+        "jest-dev-server": {
+            "libraryName": "jest-dev-server",
+            "asOfVersion": "11.0.0"
         },
         "jest-diff": {
             "libraryName": "jest-diff",
@@ -3892,6 +4164,10 @@
         "jimp": {
             "libraryName": "jimp",
             "asOfVersion": "0.2.28"
+        },
+        "jira2slack": {
+            "libraryName": "jira2slack",
+            "asOfVersion": "1.3.1"
         },
         "jodata": {
             "libraryName": "jodata",
@@ -3941,6 +4217,10 @@
             "libraryName": "js-data-http",
             "asOfVersion": "3.0.0"
         },
+        "js-sha1": {
+            "libraryName": "js-sha1",
+            "asOfVersion": "0.9.0"
+        },
         "js-sha512": {
             "libraryName": "js-sha512",
             "asOfVersion": "0.8.0"
@@ -3952,6 +4232,14 @@
         "jsnlog": {
             "libraryName": "jsnlog",
             "asOfVersion": "2.17.2"
+        },
+        "json-api-serializer": {
+            "libraryName": "json-api-serializer",
+            "asOfVersion": "2.7.0"
+        },
+        "json-file-plus": {
+            "libraryName": "json-file-plus",
+            "asOfVersion": "4.0.2"
         },
         "json-rules-engine": {
             "libraryName": "json-rules-engine",
@@ -4013,6 +4301,10 @@
             "libraryName": "jsonp-body",
             "asOfVersion": "1.1.0"
         },
+        "jsonpack": {
+            "libraryName": "jsonpack",
+            "asOfVersion": "2.0.0"
+        },
         "jsonpointer": {
             "libraryName": "jsonpointer",
             "asOfVersion": "5.0.0"
@@ -4028,6 +4320,14 @@
         "jsplumb": {
             "libraryName": "jsplumb",
             "asOfVersion": "2.5.7"
+        },
+        "jspreadsheet-ce": {
+            "libraryName": "jspreadsheet-ce",
+            "asOfVersion": "5.0.4"
+        },
+        "jsprintmanager": {
+            "libraryName": "jsprintmanager",
+            "asOfVersion": "9.0.3"
         },
         "jsrender": {
             "libraryName": "jsrender",
@@ -4097,6 +4397,10 @@
             "libraryName": "jwt-decode",
             "asOfVersion": "3.1.0"
         },
+        "jwt-simple": {
+            "libraryName": "jwt-simple",
+            "asOfVersion": "0.6.1"
+        },
         "kafka-node": {
             "libraryName": "kafka-node",
             "asOfVersion": "3.0.0"
@@ -4121,6 +4425,10 @@
             "libraryName": "@kesha-antonov/react-native-background-downloader",
             "asOfVersion": "2.7.0"
         },
+        "keyboardjs": {
+            "libraryName": "keyboardjs",
+            "asOfVersion": "2.8.1"
+        },
         "keycloak-connect": {
             "libraryName": "keycloak-connect",
             "asOfVersion": "7.0.0"
@@ -4128,6 +4436,10 @@
         "keycloak-js": {
             "libraryName": "keycloak-js",
             "asOfVersion": "3.4.1"
+        },
+        "keystonejs__session": {
+            "libraryName": "@keystonejs/session",
+            "asOfVersion": "8.3.2"
         },
         "keytar": {
             "libraryName": "keytar",
@@ -4225,6 +4537,14 @@
             "libraryName": "@koa/router",
             "asOfVersion": "15.0.0"
         },
+        "kochava": {
+            "libraryName": "kochava",
+            "asOfVersion": "3.7.1"
+        },
+        "lab": {
+            "libraryName": "lab",
+            "asOfVersion": "18.0.2"
+        },
         "ladda": {
             "libraryName": "ladda",
             "asOfVersion": "2.0.0"
@@ -4252,6 +4572,10 @@
         "lazy-value": {
             "libraryName": "lazy-value",
             "asOfVersion": "2.0.0"
+        },
+        "ldap-authentication": {
+            "libraryName": "ldap-authentication",
+            "asOfVersion": "4.4.1"
         },
         "ldclient-js": {
             "libraryName": "ldclient-js",
@@ -4297,6 +4621,10 @@
             "libraryName": "left-pad",
             "asOfVersion": "1.2.0"
         },
+        "leo-profanity": {
+            "libraryName": "leo-profanity",
+            "asOfVersion": "1.9.0"
+        },
         "level": {
             "libraryName": "level",
             "asOfVersion": "8.0.0"
@@ -4309,9 +4637,17 @@
             "libraryName": "levenshtein-edit-distance",
             "asOfVersion": "3.0.0"
         },
+        "lgtv2": {
+            "libraryName": "lgtv2",
+            "asOfVersion": "2.1.1"
+        },
         "libarchive.js": {
             "libraryName": "libarchive.js",
             "asOfVersion": "2.0.1"
+        },
+        "libqp": {
+            "libraryName": "libqp",
+            "asOfVersion": "3.0.2"
         },
         "libra-core": {
             "libraryName": "libra-core",
@@ -4409,6 +4745,10 @@
             "libraryName": "locomotive-scroll",
             "asOfVersion": "5.0.1"
         },
+        "locutus": {
+            "libraryName": "locutus",
+            "asOfVersion": "3.0.36"
+        },
         "lodash-decorators": {
             "libraryName": "lodash-decorators",
             "asOfVersion": "4.0.0"
@@ -4449,6 +4789,10 @@
             "libraryName": "logrocket-react",
             "asOfVersion": "7.0.0"
         },
+        "logstub": {
+            "libraryName": "logstub",
+            "asOfVersion": "2.0.0"
+        },
         "long": {
             "libraryName": "long",
             "asOfVersion": "5.0.0"
@@ -4485,6 +4829,10 @@
             "libraryName": "lowlight",
             "asOfVersion": "2.0.1"
         },
+        "lqip-modern": {
+            "libraryName": "lqip-modern",
+            "asOfVersion": "3.0.0"
+        },
         "lru-cache": {
             "libraryName": "lru-cache",
             "asOfVersion": "7.10.0"
@@ -4504,6 +4852,10 @@
         "magika": {
             "libraryName": "magika",
             "asOfVersion": "0.2.8"
+        },
+        "maildev": {
+            "libraryName": "maildev",
+            "asOfVersion": "3.0.0"
         },
         "mailgen": {
             "libraryName": "mailgen",
@@ -4561,6 +4913,14 @@
             "libraryName": "@mapbox/point-geometry",
             "asOfVersion": "1.0.0"
         },
+        "mapbox__sphericalmercator": {
+            "libraryName": "@mapbox/sphericalmercator",
+            "asOfVersion": "2.0.2"
+        },
+        "mapbox__tilebelt": {
+            "libraryName": "@mapbox/tilebelt",
+            "asOfVersion": "2.0.3"
+        },
         "mapbox__vector-tile": {
             "libraryName": "@mapbox/vector-tile",
             "asOfVersion": "2.0.0"
@@ -4568,6 +4928,10 @@
         "maplibre-gl": {
             "libraryName": "maplibre-gl",
             "asOfVersion": "1.14.0"
+        },
+        "maptalks": {
+            "libraryName": "maptalks",
+            "asOfVersion": "1.13.0"
         },
         "maquette": {
             "libraryName": "maquette",
@@ -4585,6 +4949,10 @@
             "libraryName": "markdown-it-highlightjs",
             "asOfVersion": "4.0.1"
         },
+        "markdown-magic": {
+            "libraryName": "markdown-magic",
+            "asOfVersion": "4.11.1"
+        },
         "markdown-table": {
             "libraryName": "markdown-table",
             "asOfVersion": "3.0.0"
@@ -4600,6 +4968,10 @@
         "marked": {
             "libraryName": "marked",
             "asOfVersion": "6.0.0"
+        },
+        "marko": {
+            "libraryName": "marko",
+            "asOfVersion": "6.5.6"
         },
         "mastercard-oauth1-signer": {
             "libraryName": "mastercard-oauth1-signer",
@@ -4628,6 +5000,10 @@
         "material__auto-init": {
             "libraryName": "@material/auto-init",
             "asOfVersion": "1.0.0"
+        },
+        "material__base": {
+            "libraryName": "@material/base",
+            "asOfVersion": "14.0.0"
         },
         "material__checkbox": {
             "libraryName": "@material/checkbox",
@@ -4737,6 +5113,10 @@
             "libraryName": "math-expression-evaluator",
             "asOfVersion": "2.0.0"
         },
+        "mathieuc__tradingview": {
+            "libraryName": "@mathieuc/tradingview",
+            "asOfVersion": "4.1.3"
+        },
         "mathjs": {
             "libraryName": "mathjs",
             "asOfVersion": "9.4.1"
@@ -4767,6 +5147,10 @@
         },
         "mdx-js__react": {
             "libraryName": "@mdx-js/react",
+            "asOfVersion": "2.0.0"
+        },
+        "media-typer": {
+            "libraryName": "media-typer",
             "asOfVersion": "2.0.0"
         },
         "megajs": {
@@ -4803,6 +5187,10 @@
         },
         "mercadopago": {
             "libraryName": "mercadopago",
+            "asOfVersion": "2.0.0"
+        },
+        "merge-descriptors": {
+            "libraryName": "merge-descriptors",
             "asOfVersion": "2.0.0"
         },
         "merge-refs": {
@@ -5045,6 +5433,14 @@
             "libraryName": "mockingoose",
             "asOfVersion": "2.13.0"
         },
+        "moddle": {
+            "libraryName": "moddle",
+            "asOfVersion": "8.2.1"
+        },
+        "mojang-minecraft-ui": {
+            "libraryName": "mojang-minecraft-ui",
+            "asOfVersion": "1.1.9"
+        },
         "moment": {
             "libraryName": "moment",
             "asOfVersion": "2.13.0"
@@ -5085,6 +5481,10 @@
             "libraryName": "mongoose-geojson-schema",
             "asOfVersion": "3.0.0"
         },
+        "mongoose-lean-virtuals": {
+            "libraryName": "mongoose-lean-virtuals",
+            "asOfVersion": "2.1.0"
+        },
         "mongoose-paginate-v2": {
             "libraryName": "mongoose-paginate-v2",
             "asOfVersion": "1.6.0"
@@ -5109,6 +5509,14 @@
             "libraryName": "move-file",
             "asOfVersion": "1.1.0"
         },
+        "mozilla__readability": {
+            "libraryName": "@mozilla/readability",
+            "asOfVersion": "0.6.0"
+        },
+        "mparticle__web-sdk": {
+            "libraryName": "@mparticle/web-sdk",
+            "asOfVersion": "2.83.0"
+        },
         "mqtt": {
             "libraryName": "mqtt",
             "asOfVersion": "2.5.0"
@@ -5125,6 +5533,10 @@
             "libraryName": "msportalfx-test",
             "asOfVersion": "0.7.2"
         },
+        "muibox": {
+            "libraryName": "muibox",
+            "asOfVersion": "4.0.0"
+        },
         "multer-gridfs-storage": {
             "libraryName": "multer-gridfs-storage",
             "asOfVersion": "5.0.0"
@@ -5132,6 +5544,10 @@
         "multiaddr": {
             "libraryName": "multiaddr",
             "asOfVersion": "7.4.0"
+        },
+        "multiavatar__multiavatar": {
+            "libraryName": "@multiavatar/multiavatar",
+            "asOfVersion": "1.0.7"
         },
         "multibase": {
             "libraryName": "multibase",
@@ -5144,6 +5560,10 @@
         "multimatch": {
             "libraryName": "multimatch",
             "asOfVersion": "4.0.0"
+        },
+        "multiplexjs": {
+            "libraryName": "multiplexjs",
+            "asOfVersion": "1.0.0"
         },
         "murmurhash": {
             "libraryName": "murmurhash",
@@ -5329,6 +5749,10 @@
             "libraryName": "node-vault",
             "asOfVersion": "0.9.13"
         },
+        "node-vault-client": {
+            "libraryName": "node-vault-client",
+            "asOfVersion": "3.3.0"
+        },
         "node-waves": {
             "libraryName": "node-waves",
             "asOfVersion": "0.7.6"
@@ -5405,13 +5829,29 @@
             "libraryName": "numbro",
             "asOfVersion": "1.9.3"
         },
+        "nums2words-bg": {
+            "libraryName": "nums2words-bg",
+            "asOfVersion": "1.5.9"
+        },
+        "nut-pipe": {
+            "libraryName": "nut-pipe",
+            "asOfVersion": "1.3.7"
+        },
         "o.js": {
             "libraryName": "o.js",
             "asOfVersion": "1.0.3"
         },
+        "oakdex-pokedex": {
+            "libraryName": "oakdex-pokedex",
+            "asOfVersion": "0.4.5"
+        },
         "obj-str": {
             "libraryName": "obj-str",
             "asOfVersion": "1.1.0"
+        },
+        "object-refs": {
+            "libraryName": "object-refs",
+            "asOfVersion": "0.4.0"
         },
         "odata": {
             "libraryName": "odata",
@@ -5472,6 +5912,14 @@
         "openapi-factory": {
             "libraryName": "openapi-factory",
             "asOfVersion": "5.2.31"
+        },
+        "openapi-sampler": {
+            "libraryName": "openapi-sampler",
+            "asOfVersion": "1.7.11"
+        },
+        "openapi-to-postmanv2": {
+            "libraryName": "openapi-to-postmanv2",
+            "asOfVersion": "6.4.6"
         },
         "openid-client": {
             "libraryName": "openid-client",
@@ -5717,6 +6165,10 @@
             "libraryName": "param-case",
             "asOfVersion": "1.1.2"
         },
+        "parcel__watcher": {
+            "libraryName": "@parcel/watcher",
+            "asOfVersion": "2.6.0"
+        },
         "parent-package-json": {
             "libraryName": "parent-package-json",
             "asOfVersion": "3.0.0"
@@ -5757,6 +6209,10 @@
             "libraryName": "parse-path",
             "asOfVersion": "7.1.0"
         },
+        "parse-svg-path": {
+            "libraryName": "parse-svg-path",
+            "asOfVersion": "0.2.0"
+        },
         "parse5": {
             "libraryName": "parse5",
             "asOfVersion": "7.0.0"
@@ -5785,9 +6241,25 @@
             "libraryName": "pascal-case",
             "asOfVersion": "1.1.2"
         },
+        "passport-auth-token": {
+            "libraryName": "passport-auth-token",
+            "asOfVersion": "2.0.4"
+        },
         "passport-client-cert": {
             "libraryName": "passport-client-cert",
             "asOfVersion": "2.1.0"
+        },
+        "passport-local-mongoose": {
+            "libraryName": "passport-local-mongoose",
+            "asOfVersion": "9.2.1"
+        },
+        "passport-saml-metadata": {
+            "libraryName": "passport-saml-metadata",
+            "asOfVersion": "5.0.0"
+        },
+        "passport-unique-token": {
+            "libraryName": "passport-unique-token",
+            "asOfVersion": "3.0.0"
         },
         "path-case": {
             "libraryName": "path-case",
@@ -5809,9 +6281,17 @@
             "libraryName": "path-type",
             "asOfVersion": "4.0.0"
         },
+        "pause-me": {
+            "libraryName": "pause-me",
+            "asOfVersion": "2.1.3"
+        },
         "paypal__paypal-js": {
             "libraryName": "@paypal/paypal-js",
             "asOfVersion": "2.1.0"
+        },
+        "pdf2html": {
+            "libraryName": "pdf2html",
+            "asOfVersion": "4.4.0"
         },
         "pdfjs-dist": {
             "libraryName": "pdfjs-dist",
@@ -5825,6 +6305,10 @@
         "perfect-scrollbar": {
             "libraryName": "perfect-scrollbar",
             "asOfVersion": "1.3.0"
+        },
+        "perfy": {
+            "libraryName": "perfy",
+            "asOfVersion": "2.1.0"
         },
         "persona": {
             "libraryName": "persona",
@@ -5850,6 +6334,10 @@
         "phin": {
             "libraryName": "phin",
             "asOfVersion": "3.4.0"
+        },
+        "phoenix_live_view": {
+            "libraryName": "phoenix_live_view",
+            "asOfVersion": "1.2.16"
         },
         "phone": {
             "libraryName": "phone",
@@ -5897,6 +6385,10 @@
         },
         "pino-std-serializers": {
             "libraryName": "pino-std-serializers",
+            "asOfVersion": "4.0.0"
+        },
+        "pinyin": {
+            "libraryName": "pinyin",
             "asOfVersion": "4.0.0"
         },
         "pixelmatch": {
@@ -5967,6 +6459,10 @@
             "libraryName": "podcast",
             "asOfVersion": "2.0.0"
         },
+        "poker-evaluator": {
+            "libraryName": "poker-evaluator",
+            "asOfVersion": "2.1.1"
+        },
         "pollyjs__adapter": {
             "libraryName": "@pollyjs/adapter",
             "asOfVersion": "6.0.4"
@@ -6027,6 +6523,14 @@
             "libraryName": "positive-zero",
             "asOfVersion": "3.0.0"
         },
+        "post-robot": {
+            "libraryName": "post-robot",
+            "asOfVersion": "12.2.1"
+        },
+        "postal": {
+            "libraryName": "postal",
+            "asOfVersion": "3.2.0"
+        },
         "postcss-calc": {
             "libraryName": "postcss-calc",
             "asOfVersion": "8.2.0"
@@ -6039,9 +6543,25 @@
             "libraryName": "postcss-focus-within",
             "asOfVersion": "5.0.1"
         },
+        "postcss-gap-properties": {
+            "libraryName": "postcss-gap-properties",
+            "asOfVersion": "7.0.0"
+        },
+        "postcss-html": {
+            "libraryName": "postcss-html",
+            "asOfVersion": "2.0.1"
+        },
+        "postcss-js": {
+            "libraryName": "postcss-js",
+            "asOfVersion": "5.1.1"
+        },
         "postcss-load-config": {
             "libraryName": "postcss-load-config",
             "asOfVersion": "3.0.1"
+        },
+        "postcss-mixins": {
+            "libraryName": "postcss-mixins",
+            "asOfVersion": "12.1.2"
         },
         "postcss-nested": {
             "libraryName": "postcss-nested",
@@ -6058,6 +6578,14 @@
         "postmark": {
             "libraryName": "postmark",
             "asOfVersion": "2.0.0"
+        },
+        "preact-custom-element": {
+            "libraryName": "preact-custom-element",
+            "asOfVersion": "4.6.0"
+        },
+        "precise": {
+            "libraryName": "precise",
+            "asOfVersion": "5.0.1"
         },
         "preferred-pm": {
             "libraryName": "preferred-pm",
@@ -6083,6 +6611,10 @@
             "libraryName": "pretty-ms",
             "asOfVersion": "5.0.0"
         },
+        "pretty-quick": {
+            "libraryName": "pretty-quick",
+            "asOfVersion": "4.2.2"
+        },
         "printf": {
             "libraryName": "printf",
             "asOfVersion": "0.3.0"
@@ -6094,6 +6626,14 @@
         "proj4": {
             "libraryName": "proj4",
             "asOfVersion": "2.19.0"
+        },
+        "promise-fn-retry": {
+            "libraryName": "promise-fn-retry",
+            "asOfVersion": "2.1.1"
+        },
+        "properties-reader": {
+            "libraryName": "properties-reader",
+            "asOfVersion": "3.0.1"
         },
         "prosemirror-changeset": {
             "libraryName": "prosemirror-changeset",
@@ -6167,9 +6707,17 @@
             "libraryName": "prosemirror-view",
             "asOfVersion": "1.24.0"
         },
+        "protobuf-fieldmask": {
+            "libraryName": "protobuf-fieldmask",
+            "asOfVersion": "2.0.0"
+        },
         "protobufjs": {
             "libraryName": "protobufjs",
             "asOfVersion": "6.0.0"
+        },
+        "proton-native": {
+            "libraryName": "proton-native",
+            "asOfVersion": "2.0.4"
         },
         "protractor": {
             "libraryName": "protractor",
@@ -6182,6 +6730,10 @@
         "ps-list": {
             "libraryName": "ps-list",
             "asOfVersion": "6.2.1"
+        },
+        "psd": {
+            "libraryName": "psd",
+            "asOfVersion": "4.2.0"
         },
         "pseudo-localization": {
             "libraryName": "pseudo-localization",
@@ -6218,6 +6770,10 @@
         "puppeteer-core": {
             "libraryName": "puppeteer-core",
             "asOfVersion": "7.0.4"
+        },
+        "purl": {
+            "libraryName": "purl",
+            "asOfVersion": "2.4.0"
         },
         "pusher-js": {
             "libraryName": "pusher-js",
@@ -6314,6 +6870,10 @@
         "range_check": {
             "libraryName": "range_check",
             "asOfVersion": "2.0.0"
+        },
+        "ranjs": {
+            "libraryName": "ranjs",
+            "asOfVersion": "1.32.0"
         },
         "raspi": {
             "libraryName": "raspi",
@@ -6483,6 +7043,10 @@
             "libraryName": "react-alice-carousel",
             "asOfVersion": "1.15.3"
         },
+        "react-aria-menubutton": {
+            "libraryName": "react-aria-menubutton",
+            "asOfVersion": "8.0.0"
+        },
         "react-audio-player": {
             "libraryName": "react-audio-player",
             "asOfVersion": "0.13.0"
@@ -6510,6 +7074,10 @@
         "react-bootstrap-typeahead": {
             "libraryName": "react-bootstrap-typeahead",
             "asOfVersion": "6.0.0"
+        },
+        "react-breadcrumbs": {
+            "libraryName": "react-breadcrumbs",
+            "asOfVersion": "3.0.1"
         },
         "react-calendar": {
             "libraryName": "react-calendar",
@@ -6542,6 +7110,10 @@
         "react-component-benchmark": {
             "libraryName": "react-component-benchmark",
             "asOfVersion": "2.0.0"
+        },
+        "react-confirm": {
+            "libraryName": "react-confirm",
+            "asOfVersion": "0.5.0"
         },
         "react-content-loader": {
             "libraryName": "react-content-loader",
@@ -6615,6 +7187,10 @@
             "libraryName": "react-easy-crop",
             "asOfVersion": "2.0.0"
         },
+        "react-edit-text": {
+            "libraryName": "react-edit-text",
+            "asOfVersion": "6.0.0"
+        },
         "react-editext": {
             "libraryName": "react-editext",
             "asOfVersion": "4.0.0"
@@ -6654,6 +7230,10 @@
         "react-ga": {
             "libraryName": "react-ga",
             "asOfVersion": "2.3.0"
+        },
+        "react-geocode": {
+            "libraryName": "react-geocode",
+            "asOfVersion": "2.0.1"
         },
         "react-grid-layout": {
             "libraryName": "react-grid-layout",
@@ -6695,6 +7275,10 @@
             "libraryName": "react-inlinesvg",
             "asOfVersion": "1.0.0"
         },
+        "react-inner-image-zoom": {
+            "libraryName": "react-inner-image-zoom",
+            "asOfVersion": "4.0.2"
+        },
         "react-inspector": {
             "libraryName": "react-inspector",
             "asOfVersion": "6.0.1"
@@ -6719,6 +7303,10 @@
             "libraryName": "react-joyride",
             "asOfVersion": "2.0.3"
         },
+        "react-js-pagination": {
+            "libraryName": "react-js-pagination",
+            "asOfVersion": "3.1.0"
+        },
         "react-json-pretty": {
             "libraryName": "react-json-pretty",
             "asOfVersion": "2.2.0"
@@ -6742,6 +7330,10 @@
         "react-leaflet-markercluster": {
             "libraryName": "react-leaflet-markercluster",
             "asOfVersion": "4.2.1"
+        },
+        "react-leaflet-pixi-overlay": {
+            "libraryName": "react-leaflet-pixi-overlay",
+            "asOfVersion": "4.0.3"
         },
         "react-loader-spinner": {
             "libraryName": "react-loader-spinner",
@@ -6779,9 +7371,17 @@
             "libraryName": "react-native-auth0",
             "asOfVersion": "3.0.0"
         },
+        "react-native-autocomplete-input": {
+            "libraryName": "react-native-autocomplete-input",
+            "asOfVersion": "5.5.6"
+        },
         "react-native-calendars": {
             "libraryName": "react-native-calendars",
             "asOfVersion": "1.1267.0"
+        },
+        "react-native-channel-plugin": {
+            "libraryName": "react-native-channel-plugin",
+            "asOfVersion": "0.13.10"
         },
         "react-native-collapsible": {
             "libraryName": "react-native-collapsible",
@@ -6826,6 +7426,10 @@
         "react-native-google-analytics-bridge": {
             "libraryName": "react-native-google-analytics-bridge",
             "asOfVersion": "5.3.3"
+        },
+        "react-native-google-signin": {
+            "libraryName": "react-native-google-signin",
+            "asOfVersion": "2.1.1"
         },
         "react-native-incall-manager": {
             "libraryName": "react-native-incall-manager",
@@ -6875,6 +7479,14 @@
             "libraryName": "react-native-navigation",
             "asOfVersion": "2.0.0"
         },
+        "react-native-onboarding-swiper": {
+            "libraryName": "react-native-onboarding-swiper",
+            "asOfVersion": "1.4.0"
+        },
+        "react-native-paypal-lib": {
+            "libraryName": "react-native-paypal-lib",
+            "asOfVersion": "1.0.9"
+        },
         "react-native-permissions": {
             "libraryName": "react-native-permissions",
             "asOfVersion": "2.0.0"
@@ -6902,6 +7514,10 @@
         "react-native-shared-group-preferences": {
             "libraryName": "react-native-shared-group-preferences",
             "asOfVersion": "1.1.24"
+        },
+        "react-native-square-in-app-payments": {
+            "libraryName": "react-native-square-in-app-payments",
+            "asOfVersion": "2.1.3"
         },
         "react-native-status-bar-height": {
             "libraryName": "react-native-status-bar-height",
@@ -6946,6 +7562,10 @@
         "react-native-webrtc": {
             "libraryName": "react-native-webrtc",
             "asOfVersion": "1.100.0"
+        },
+        "react-native-wheel-pick": {
+            "libraryName": "react-native-wheel-pick",
+            "asOfVersion": "1.2.8"
         },
         "react-navigation": {
             "libraryName": "react-navigation",
@@ -6999,6 +7619,10 @@
             "libraryName": "react-responsive",
             "asOfVersion": "9.0.0"
         },
+        "react-responsive-spritesheet": {
+            "libraryName": "react-responsive-spritesheet",
+            "asOfVersion": "2.4.5"
+        },
         "react-rnd": {
             "libraryName": "react-rnd",
             "asOfVersion": "8.0.0"
@@ -7022,6 +7646,10 @@
         "react-share": {
             "libraryName": "react-share",
             "asOfVersion": "4.0.0"
+        },
+        "react-show-more-text": {
+            "libraryName": "react-show-more-text",
+            "asOfVersion": "1.8.0"
         },
         "react-sketchapp": {
             "libraryName": "react-sketchapp",
@@ -7062,6 +7690,10 @@
         "react-tag-autocomplete": {
             "libraryName": "react-tag-autocomplete",
             "asOfVersion": "7.0.0"
+        },
+        "react-tag-input": {
+            "libraryName": "react-tag-input",
+            "asOfVersion": "6.10.6"
         },
         "react-tether": {
             "libraryName": "react-tether",
@@ -7151,6 +7783,10 @@
             "libraryName": "readdir-enhanced",
             "asOfVersion": "3.0.0"
         },
+        "readline-transform": {
+            "libraryName": "readline-transform",
+            "asOfVersion": "2.0.1"
+        },
         "realm": {
             "libraryName": "realm",
             "asOfVersion": "1.13.0"
@@ -7211,6 +7847,10 @@
             "libraryName": "redux-devtools-log-monitor",
             "asOfVersion": "2.1.0"
         },
+        "redux-duck": {
+            "libraryName": "redux-duck",
+            "asOfVersion": "1.2.0"
+        },
         "redux-little-router": {
             "libraryName": "redux-little-router",
             "asOfVersion": "15.1.0"
@@ -7222,6 +7862,10 @@
         "redux-persist-transform-compress": {
             "libraryName": "redux-persist-transform-compress",
             "asOfVersion": "4.2.0"
+        },
+        "redux-persist-transform-encrypt": {
+            "libraryName": "redux-persist-transform-encrypt",
+            "asOfVersion": "5.1.1"
         },
         "redux-persist-transform-filter": {
             "libraryName": "redux-persist-transform-filter",
@@ -7310,6 +7954,10 @@
         "rev-hash": {
             "libraryName": "rev-hash",
             "asOfVersion": "3.0.0"
+        },
+        "reveal.js": {
+            "libraryName": "reveal.js",
+            "asOfVersion": "6.0.2"
         },
         "rfc4648": {
             "libraryName": "rfc4648",
@@ -7419,6 +8067,18 @@
             "libraryName": "router5",
             "asOfVersion": "5.0.0"
         },
+        "rox-browser": {
+            "libraryName": "rox-browser",
+            "asOfVersion": "6.0.16"
+        },
+        "rr-notifications": {
+            "libraryName": "rr-notifications",
+            "asOfVersion": "2.2.0"
+        },
+        "rrc": {
+            "libraryName": "rrc",
+            "asOfVersion": "0.24.1"
+        },
         "rrdir": {
             "libraryName": "rrdir",
             "asOfVersion": "13.1.0"
@@ -7430,6 +8090,10 @@
         "rsmq": {
             "libraryName": "rsmq",
             "asOfVersion": "0.8.4"
+        },
+        "runmd": {
+            "libraryName": "runmd",
+            "asOfVersion": "2.1.1"
         },
         "rvo2": {
             "libraryName": "rvo2",
@@ -7499,6 +8163,22 @@
             "libraryName": "screenfull",
             "asOfVersion": "4.1.0"
         },
+        "screenshot-desktop": {
+            "libraryName": "screenshot-desktop",
+            "asOfVersion": "1.15.8"
+        },
+        "screeps-profiler": {
+            "libraryName": "screeps-profiler",
+            "asOfVersion": "3.1.0"
+        },
+        "scrivito": {
+            "libraryName": "scrivito",
+            "asOfVersion": "1.65.0"
+        },
+        "scrollbooster": {
+            "libraryName": "scrollbooster",
+            "asOfVersion": "4.0.0"
+        },
         "scrypt-js": {
             "libraryName": "scrypt-js",
             "asOfVersion": "3.0.1"
@@ -7514,6 +8194,10 @@
         "secure-json-parse": {
             "libraryName": "secure-json-parse",
             "asOfVersion": "2.4.0"
+        },
+        "selectables": {
+            "libraryName": "selectables",
+            "asOfVersion": "2.0.0"
         },
         "selfsigned": {
             "libraryName": "selfsigned",
@@ -7591,6 +8275,10 @@
             "libraryName": "shevyjs",
             "asOfVersion": "2.0.0"
         },
+        "shippo": {
+            "libraryName": "shippo",
+            "asOfVersion": "2.19.1"
+        },
         "shorten-repo-url": {
             "libraryName": "shorten-repo-url",
             "asOfVersion": "1.5.1"
@@ -7631,9 +8319,17 @@
             "libraryName": "simple-icons",
             "asOfVersion": "5.21.0"
         },
+        "simple-url-cache": {
+            "libraryName": "simple-url-cache",
+            "asOfVersion": "1.3.0"
+        },
         "simplebar": {
             "libraryName": "simplebar",
             "asOfVersion": "5.3.3"
+        },
+        "simpleheat": {
+            "libraryName": "simpleheat",
+            "asOfVersion": "1.0.0"
         },
         "sindresorhus__class-names": {
             "libraryName": "@sindresorhus/class-names",
@@ -7687,6 +8383,10 @@
             "libraryName": "slash",
             "asOfVersion": "3.0.0"
         },
+        "slate-irc": {
+            "libraryName": "slate-irc",
+            "asOfVersion": "0.9.7"
+        },
         "slate-react": {
             "libraryName": "slate-react",
             "asOfVersion": "0.50.0"
@@ -7695,6 +8395,10 @@
             "libraryName": "slice-ansi",
             "asOfVersion": "7.1.0"
         },
+        "slickgrid": {
+            "libraryName": "slickgrid",
+            "asOfVersion": "6.0.0"
+        },
         "slonik": {
             "libraryName": "slonik",
             "asOfVersion": "23.0.0"
@@ -7702,6 +8406,10 @@
         "smallwei__avue": {
             "libraryName": "@smallwei/avue",
             "asOfVersion": "3.8.2"
+        },
+        "smartwizard": {
+            "libraryName": "smartwizard",
+            "asOfVersion": "7.2.0"
         },
         "smooth-scrollbar": {
             "libraryName": "smooth-scrollbar",
@@ -7730,6 +8438,10 @@
         "snowboy": {
             "libraryName": "snowboy",
             "asOfVersion": "1.3.1"
+        },
+        "snowflake-regex": {
+            "libraryName": "snowflake-regex",
+            "asOfVersion": "1.0.4"
         },
         "snowflake-sdk": {
             "libraryName": "snowflake-sdk",
@@ -7783,6 +8495,10 @@
             "libraryName": "sonic-boom",
             "asOfVersion": "2.1.0"
         },
+        "sort-object-keys": {
+            "libraryName": "sort-object-keys",
+            "asOfVersion": "2.1.0"
+        },
         "sortobject": {
             "libraryName": "sortobject",
             "asOfVersion": "3.0.0"
@@ -7810,6 +8526,10 @@
         "split.js": {
             "libraryName": "split.js",
             "asOfVersion": "1.6.0"
+        },
+        "splitpanes": {
+            "libraryName": "splitpanes",
+            "asOfVersion": "4.1.2"
         },
         "spotify-web-api-js": {
             "libraryName": "spotify-web-api-js",
@@ -7855,6 +8575,10 @@
             "libraryName": "stacktrace-js",
             "asOfVersion": "2.0.1"
         },
+        "stampit": {
+            "libraryName": "stampit",
+            "asOfVersion": "5.1.1"
+        },
         "standard-engine": {
             "libraryName": "standard-engine",
             "asOfVersion": "15.0.0"
@@ -7862,6 +8586,10 @@
         "stat-mode": {
             "libraryName": "stat-mode",
             "asOfVersion": "1.0.0"
+        },
+        "steamapi": {
+            "libraryName": "steamapi",
+            "asOfVersion": "3.1.5"
         },
         "stellar-base": {
             "libraryName": "stellar-base",
@@ -7878,6 +8606,10 @@
         "storefront-ui__vue": {
             "libraryName": "@storefront-ui/vue",
             "asOfVersion": "2.0.0"
+        },
+        "storybook-addon-jsx": {
+            "libraryName": "storybook-addon-jsx",
+            "asOfVersion": "7.3.14"
         },
         "storybook__addon-a11y": {
             "libraryName": "@storybook/addon-a11y",
@@ -7955,6 +8687,14 @@
             "libraryName": "@storybook/vue",
             "asOfVersion": "5.2.0"
         },
+        "stream-csv-as-json": {
+            "libraryName": "stream-csv-as-json",
+            "asOfVersion": "3.1.0"
+        },
+        "stream-fork": {
+            "libraryName": "stream-fork",
+            "asOfVersion": "2.0.0"
+        },
         "stream-mock": {
             "libraryName": "stream-mock",
             "asOfVersion": "2.0.1"
@@ -7962,6 +8702,10 @@
         "stream-to-string": {
             "libraryName": "stream-to-string",
             "asOfVersion": "1.2.0"
+        },
+        "streamify-array": {
+            "libraryName": "streamify-array",
+            "asOfVersion": "2.0.0"
         },
         "streamtest": {
             "libraryName": "streamtest",
@@ -8035,6 +8779,18 @@
             "libraryName": "stylelint-webpack-plugin",
             "asOfVersion": "2.1.0"
         },
+        "styletron-engine-atomic": {
+            "libraryName": "styletron-engine-atomic",
+            "asOfVersion": "1.6.2"
+        },
+        "styletron-engine-monolithic": {
+            "libraryName": "styletron-engine-monolithic",
+            "asOfVersion": "1.0.0"
+        },
+        "styletron-react": {
+            "libraryName": "styletron-react",
+            "asOfVersion": "6.1.1"
+        },
         "subsume": {
             "libraryName": "subsume",
             "asOfVersion": "2.1.0"
@@ -8075,9 +8831,21 @@
             "libraryName": "@survicate/react-native-survicate",
             "asOfVersion": "4.0.0"
         },
+        "svelte-leafletjs": {
+            "libraryName": "svelte-leafletjs",
+            "asOfVersion": "2.0.0"
+        },
         "svelte-range-slider-pips": {
             "libraryName": "svelte-range-slider-pips",
             "asOfVersion": "3.0.0"
+        },
+        "svg-maps__brazil": {
+            "libraryName": "@svg-maps/brazil",
+            "asOfVersion": "2.0.0"
+        },
+        "svg-maps__usa": {
+            "libraryName": "@svg-maps/usa",
+            "asOfVersion": "2.0.0"
         },
         "svg-pan-zoom": {
             "libraryName": "svg-pan-zoom",
@@ -8259,6 +9027,14 @@
             "libraryName": "text-clipper",
             "asOfVersion": "1.3.0"
         },
+        "textdiff-create": {
+            "libraryName": "textdiff-create",
+            "asOfVersion": "1.2.0"
+        },
+        "textdiff-patch": {
+            "libraryName": "textdiff-patch",
+            "asOfVersion": "1.2.0"
+        },
         "textextensions": {
             "libraryName": "textextensions",
             "asOfVersion": "5.0.0"
@@ -8279,6 +9055,14 @@
             "libraryName": "theming",
             "asOfVersion": "2.0.0"
         },
+        "three-nebula": {
+            "libraryName": "three-nebula",
+            "asOfVersion": "13.3.0"
+        },
+        "throttleit": {
+            "libraryName": "throttleit",
+            "asOfVersion": "3.0.0"
+        },
         "through2": {
             "libraryName": "through2",
             "asOfVersion": "5.0.0"
@@ -8290,6 +9074,10 @@
         "time-span": {
             "libraryName": "time-span",
             "asOfVersion": "3.0.1"
+        },
+        "timepicker": {
+            "libraryName": "timepicker",
+            "asOfVersion": "1.15.0"
         },
         "timezonecomplete": {
             "libraryName": "timezonecomplete",
@@ -8306,6 +9094,10 @@
         "tinymce": {
             "libraryName": "tinymce",
             "asOfVersion": "5.5.0"
+        },
+        "tippy.js": {
+            "libraryName": "tippy.js",
+            "asOfVersion": "6.3.7"
         },
         "title": {
             "libraryName": "title",
@@ -8331,6 +9123,10 @@
             "libraryName": "totp-generator",
             "asOfVersion": "2.0.1"
         },
+        "tough-cookie-file-store": {
+            "libraryName": "tough-cookie-file-store",
+            "asOfVersion": "4.0.0"
+        },
         "transliteration": {
             "libraryName": "transliteration",
             "asOfVersion": "1.6.6"
@@ -8351,9 +9147,21 @@
             "libraryName": "@trimblemaps/trimblemaps-js",
             "asOfVersion": "3.2.0"
         },
+        "trtc-js-sdk": {
+            "libraryName": "trtc-js-sdk",
+            "asOfVersion": "4.15.22"
+        },
         "truncate-middle": {
             "libraryName": "truncate-middle",
             "asOfVersion": "2.0.0"
+        },
+        "try-catch": {
+            "libraryName": "try-catch",
+            "asOfVersion": "4.1.1"
+        },
+        "ts-nameof": {
+            "libraryName": "ts-nameof",
+            "asOfVersion": "5.0.0"
         },
         "ts3-nodejs-library": {
             "libraryName": "ts3-nodejs-library",
@@ -8399,6 +9207,10 @@
             "libraryName": "twilio-video",
             "asOfVersion": "2.11.0"
         },
+        "two.js": {
+            "libraryName": "two.js",
+            "asOfVersion": "0.8.26"
+        },
         "typed.js": {
             "libraryName": "typed.js",
             "asOfVersion": "2.0.9"
@@ -8414,6 +9226,10 @@
         "typescript-services": {
             "libraryName": "typescript-services",
             "asOfVersion": "2.0.0"
+        },
+        "typopo": {
+            "libraryName": "typopo",
+            "asOfVersion": "3.2.0"
         },
         "ua-string": {
             "libraryName": "ua-string",
@@ -8563,6 +9379,10 @@
             "libraryName": "vanilla-tilt",
             "asOfVersion": "1.6.2"
         },
+        "vcards-js": {
+            "libraryName": "vcards-js",
+            "asOfVersion": "2.11.1"
+        },
         "vec3": {
             "libraryName": "vec3",
             "asOfVersion": "0.1.4"
@@ -8579,6 +9399,10 @@
             "libraryName": "velocity-animate",
             "asOfVersion": "2.0.1"
         },
+        "verovio": {
+            "libraryName": "verovio",
+            "asOfVersion": "6.4.1"
+        },
         "vexdb": {
             "libraryName": "vexdb",
             "asOfVersion": "1.7.1"
@@ -8586,6 +9410,10 @@
         "vexflow": {
             "libraryName": "vexflow",
             "asOfVersion": "4.0.1"
+        },
+        "vextab": {
+            "libraryName": "vextab",
+            "asOfVersion": "7.1.1"
         },
         "vfile": {
             "libraryName": "vfile",
@@ -8630,6 +9458,10 @@
         "vite-plugin-react-control-statements": {
             "libraryName": "vite-plugin-react-control-statements",
             "asOfVersion": "0.0.1"
+        },
+        "vscode-windows-registry": {
+            "libraryName": "vscode-windows-registry",
+            "asOfVersion": "1.0.4"
         },
         "vso-node-api": {
             "libraryName": "vso-node-api",
@@ -8686,6 +9518,10 @@
         "wallpaper": {
             "libraryName": "wallpaper",
             "asOfVersion": "4.3.0"
+        },
+        "wampy": {
+            "libraryName": "wampy",
+            "asOfVersion": "8.1.0"
         },
         "wanakana": {
             "libraryName": "wanakana",
@@ -8799,6 +9635,10 @@
             "libraryName": "wikidata-sdk",
             "asOfVersion": "6.1.0"
         },
+        "winattr": {
+            "libraryName": "winattr",
+            "asOfVersion": "4.0.0"
+        },
         "windows-1251": {
             "libraryName": "windows-1251",
             "asOfVersion": "3.0.4"
@@ -8862,6 +9702,10 @@
         "wordpress__blob": {
             "libraryName": "@wordpress/blob",
             "asOfVersion": "2.8.0"
+        },
+        "wordpress__block-library": {
+            "libraryName": "@wordpress/block-library",
+            "asOfVersion": "12.3.0"
         },
         "wordpress__block-serialization-default-parser": {
             "libraryName": "@wordpress/block-serialization-default-parser",
@@ -9079,6 +9923,10 @@
             "libraryName": "write-pkg",
             "asOfVersion": "4.0.0"
         },
+        "wx-server-sdk": {
+            "libraryName": "wx-server-sdk",
+            "asOfVersion": "4.0.2"
+        },
         "wyt": {
             "libraryName": "wyt",
             "asOfVersion": "2.0.0"
@@ -9123,6 +9971,10 @@
             "libraryName": "xmldoc",
             "asOfVersion": "2.0.0"
         },
+        "xo": {
+            "libraryName": "xo",
+            "asOfVersion": "5.0.1"
+        },
         "xregexp": {
             "libraryName": "xregexp",
             "asOfVersion": "4.4.0"
@@ -9151,6 +10003,14 @@
             "libraryName": "y18n",
             "asOfVersion": "5.0.0"
         },
+        "yadda": {
+            "libraryName": "yadda",
+            "asOfVersion": "3.2.0"
+        },
+        "yaireo__relative-time": {
+            "libraryName": "@yaireo/relative-time",
+            "asOfVersion": "1.1.0"
+        },
         "yallist": {
             "libraryName": "yallist",
             "asOfVersion": "5.0.0"
@@ -9162,6 +10022,10 @@
         "yawn-yaml": {
             "libraryName": "yawn-yaml",
             "asOfVersion": "2.0.0"
+        },
+        "yayson": {
+            "libraryName": "yayson",
+            "asOfVersion": "4.4.0"
         },
         "year-days": {
             "libraryName": "year-days",
@@ -9203,9 +10067,21 @@
             "libraryName": "z-schema",
             "asOfVersion": "3.24.0"
         },
+        "zalgo-promise": {
+            "libraryName": "zalgo-promise",
+            "asOfVersion": "3.0.1"
+        },
         "zapier-platform-core": {
             "libraryName": "zapier-platform-core",
             "asOfVersion": "6.1.1"
+        },
+        "zarinpal-checkout": {
+            "libraryName": "zarinpal-checkout",
+            "asOfVersion": "1.1.1"
+        },
+        "zerobounce__zero-bounce-sdk": {
+            "libraryName": "@zerobounce/zero-bounce-sdk",
+            "asOfVersion": "5.1.1"
         },
         "zeromq": {
             "libraryName": "zeromq",
@@ -9250,6 +10126,14 @@
         "zrender": {
             "libraryName": "zrender",
             "asOfVersion": "5.0.0"
+        },
+        "zui": {
+            "libraryName": "zui",
+            "asOfVersion": "3.1.0"
+        },
+        "zumly": {
+            "libraryName": "zumly",
+            "asOfVersion": "1.2.4"
         }
     }
 }
