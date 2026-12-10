@@ -10075,6 +10075,10 @@
             "libraryName": "zapier-platform-core",
             "asOfVersion": "6.1.1"
         },
+        "zarinpal-checkout": {
+            "libraryName": "zarinpal-checkout",
+            "asOfVersion": "1.1.1"
+        },
         "zeromq": {
             "libraryName": "zeromq",
             "asOfVersion": "6.0.0"
