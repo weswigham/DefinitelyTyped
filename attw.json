@@ -179,7 +179,6 @@
         "playmusic",
         "polylabel/v1",
         "postcss-functions",
-        "postcss-js",
         "posterus",
         "pouch-redux-middleware",
         "pretty-proptypes",

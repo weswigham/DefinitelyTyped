@@ -6671,6 +6671,10 @@
             "libraryName": "postcss-html",
             "asOfVersion": "2.0.1"
         },
+        "postcss-js": {
+            "libraryName": "postcss-js",
+            "asOfVersion": "5.1.1"
+        },
         "postcss-load-config": {
             "libraryName": "postcss-load-config",
             "asOfVersion": "3.0.1"
