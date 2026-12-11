@@ -1536,6 +1536,10 @@
             "libraryName": "correlation-id",
             "asOfVersion": "5.0.0"
         },
+        "cose-js": {
+            "libraryName": "cose-js",
+            "asOfVersion": "0.10.0"
+        },
         "cosmiconfig": {
             "libraryName": "cosmiconfig",
             "asOfVersion": "6.0.0"
