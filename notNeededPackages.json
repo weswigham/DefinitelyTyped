@@ -9199,6 +9199,10 @@
             "libraryName": "time-span",
             "asOfVersion": "3.0.1"
         },
+        "timepicker": {
+            "libraryName": "timepicker",
+            "asOfVersion": "1.15.0"
+        },
         "timezonecomplete": {
             "libraryName": "timezonecomplete",
             "asOfVersion": "5.5.0"
