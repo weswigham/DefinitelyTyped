@@ -6835,6 +6835,10 @@
             "libraryName": "protobufjs",
             "asOfVersion": "6.0.0"
         },
+        "proton-native": {
+            "libraryName": "proton-native",
+            "asOfVersion": "2.0.4"
+        },
         "protractor": {
             "libraryName": "protractor",
             "asOfVersion": "4.0.0"
