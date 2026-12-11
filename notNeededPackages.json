@@ -3793,6 +3793,10 @@
             "libraryName": "ink-table",
             "asOfVersion": "3.1.0"
         },
+        "ink-testing-library": {
+            "libraryName": "ink-testing-library",
+            "asOfVersion": "4.0.0"
+        },
         "inquirer": {
             "libraryName": "inquirer",
             "asOfVersion": "10.0.0"
