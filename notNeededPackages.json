@@ -6827,6 +6827,10 @@
             "libraryName": "prosemirror-view",
             "asOfVersion": "1.24.0"
         },
+        "protobuf-fieldmask": {
+            "libraryName": "protobuf-fieldmask",
+            "asOfVersion": "2.0.0"
+        },
         "protobufjs": {
             "libraryName": "protobufjs",
             "asOfVersion": "6.0.0"
