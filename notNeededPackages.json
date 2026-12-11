@@ -7603,6 +7603,10 @@
             "libraryName": "react-native-onboarding-swiper",
             "asOfVersion": "1.4.0"
         },
+        "react-native-paypal-lib": {
+            "libraryName": "react-native-paypal-lib",
+            "asOfVersion": "1.0.9"
+        },
         "react-native-permissions": {
             "libraryName": "react-native-permissions",
             "asOfVersion": "2.0.0"
