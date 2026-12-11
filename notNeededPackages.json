@@ -7987,6 +7987,10 @@
             "libraryName": "redux-persist-transform-compress",
             "asOfVersion": "4.2.0"
         },
+        "redux-persist-transform-encrypt": {
+            "libraryName": "redux-persist-transform-encrypt",
+            "asOfVersion": "5.1.1"
+        },
         "redux-persist-transform-filter": {
             "libraryName": "redux-persist-transform-filter",
             "asOfVersion": "0.0.15"
