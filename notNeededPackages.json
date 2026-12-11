@@ -7635,6 +7635,10 @@
             "libraryName": "react-native-shared-group-preferences",
             "asOfVersion": "1.1.24"
         },
+        "react-native-square-in-app-payments": {
+            "libraryName": "react-native-square-in-app-payments",
+            "asOfVersion": "2.1.3"
+        },
         "react-native-status-bar-height": {
             "libraryName": "react-native-status-bar-height",
             "asOfVersion": "2.3.0"
