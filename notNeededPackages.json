@@ -776,6 +776,10 @@
             "libraryName": "canvaskit-wasm",
             "asOfVersion": "0.18.1"
         },
+        "carbon__colors": {
+            "libraryName": "@carbon/colors",
+            "asOfVersion": "11.63.0"
+        },
         "carbon__elements": {
             "libraryName": "@carbon/elements",
             "asOfVersion": "11.100.0"
