@@ -6033,6 +6033,10 @@
             "libraryName": "openapi-sampler",
             "asOfVersion": "1.7.11"
         },
+        "openapi-to-postmanv2": {
+            "libraryName": "openapi-to-postmanv2",
+            "asOfVersion": "6.4.6"
+        },
         "opencc-js": {
             "libraryName": "opencc-js",
             "asOfVersion": "1.4.2"
