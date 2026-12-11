@@ -4629,6 +4629,10 @@
             "libraryName": "kochava",
             "asOfVersion": "3.7.1"
         },
+        "lab": {
+            "libraryName": "lab",
+            "asOfVersion": "18.0.2"
+        },
         "ladda": {
             "libraryName": "ladda",
             "asOfVersion": "2.0.0"
