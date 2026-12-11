@@ -8699,6 +8699,10 @@
             "libraryName": "stacktrace-js",
             "asOfVersion": "2.0.1"
         },
+        "stampit": {
+            "libraryName": "stampit",
+            "asOfVersion": "5.1.1"
+        },
         "standard-engine": {
             "libraryName": "standard-engine",
             "asOfVersion": "15.0.0"
