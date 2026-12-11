@@ -9335,6 +9335,10 @@
             "libraryName": "twilio-video",
             "asOfVersion": "2.11.0"
         },
+        "two.js": {
+            "libraryName": "two.js",
+            "asOfVersion": "0.8.26"
+        },
         "typed.js": {
             "libraryName": "typed.js",
             "asOfVersion": "2.0.9"
