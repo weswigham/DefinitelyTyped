@@ -8319,6 +8319,10 @@
             "libraryName": "secure-json-parse",
             "asOfVersion": "2.4.0"
         },
+        "selectables": {
+            "libraryName": "selectables",
+            "asOfVersion": "2.0.0"
+        },
         "selfsigned": {
             "libraryName": "selfsigned",
             "asOfVersion": "2.1.0"
