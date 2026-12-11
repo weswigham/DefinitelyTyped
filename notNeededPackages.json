@@ -6891,6 +6891,10 @@
             "libraryName": "puppeteer-core",
             "asOfVersion": "7.0.4"
         },
+        "purl": {
+            "libraryName": "purl",
+            "asOfVersion": "2.4.0"
+        },
         "pusher-js": {
             "libraryName": "pusher-js",
             "asOfVersion": "5.1.0"
