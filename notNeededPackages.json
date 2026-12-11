@@ -8195,6 +8195,10 @@
             "libraryName": "rox-browser",
             "asOfVersion": "6.0.16"
         },
+        "rr-notifications": {
+            "libraryName": "rr-notifications",
+            "asOfVersion": "2.2.0"
+        },
         "rrdir": {
             "libraryName": "rrdir",
             "asOfVersion": "13.1.0"
