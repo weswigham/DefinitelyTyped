@@ -6647,6 +6647,10 @@
             "libraryName": "post-robot",
             "asOfVersion": "12.2.1"
         },
+        "postal": {
+            "libraryName": "postal",
+            "asOfVersion": "3.2.0"
+        },
         "postcss-calc": {
             "libraryName": "postcss-calc",
             "asOfVersion": "8.2.0"
