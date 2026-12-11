@@ -5625,6 +5625,10 @@
             "libraryName": "msportalfx-test",
             "asOfVersion": "0.7.2"
         },
+        "muibox": {
+            "libraryName": "muibox",
+            "asOfVersion": "4.0.0"
+        },
         "multer-gridfs-storage": {
             "libraryName": "multer-gridfs-storage",
             "asOfVersion": "5.0.0"
