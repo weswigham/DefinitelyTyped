@@ -8287,6 +8287,10 @@
             "libraryName": "screenfull",
             "asOfVersion": "4.1.0"
         },
+        "screenshot-desktop": {
+            "libraryName": "screenshot-desktop",
+            "asOfVersion": "1.15.8"
+        },
         "scrivito": {
             "libraryName": "scrivito",
             "asOfVersion": "1.25.0"
