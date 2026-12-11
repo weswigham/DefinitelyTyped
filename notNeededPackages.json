@@ -9219,6 +9219,10 @@
             "libraryName": "tinymce",
             "asOfVersion": "5.5.0"
         },
+        "tippy.js": {
+            "libraryName": "tippy.js",
+            "asOfVersion": "6.3.7"
+        },
         "title": {
             "libraryName": "title",
             "asOfVersion": "4.0.0"
