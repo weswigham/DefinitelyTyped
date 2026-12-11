@@ -6747,6 +6747,10 @@
             "libraryName": "proj4",
             "asOfVersion": "2.19.0"
         },
+        "promise-fn-retry": {
+            "libraryName": "promise-fn-retry",
+            "asOfVersion": "2.1.1"
+        },
         "prosemirror-changeset": {
             "libraryName": "prosemirror-changeset",
             "asOfVersion": "2.2.0"
