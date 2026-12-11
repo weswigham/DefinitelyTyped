@@ -8291,6 +8291,10 @@
             "libraryName": "screenshot-desktop",
             "asOfVersion": "1.15.8"
         },
+        "screeps-profiler": {
+            "libraryName": "screeps-profiler",
+            "asOfVersion": "3.1.0"
+        },
         "scrivito": {
             "libraryName": "scrivito",
             "asOfVersion": "1.25.0"
