@@ -7599,6 +7599,10 @@
             "libraryName": "react-native-navigation",
             "asOfVersion": "2.0.0"
         },
+        "react-native-onboarding-swiper": {
+            "libraryName": "react-native-onboarding-swiper",
+            "asOfVersion": "1.4.0"
+        },
         "react-native-permissions": {
             "libraryName": "react-native-permissions",
             "asOfVersion": "2.0.0"
