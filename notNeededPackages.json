@@ -9279,6 +9279,10 @@
             "libraryName": "truncate-middle",
             "asOfVersion": "2.0.0"
         },
+        "try-catch": {
+            "libraryName": "try-catch",
+            "asOfVersion": "4.1.1"
+        },
         "try-to-catch": {
             "libraryName": "try-to-catch",
             "asOfVersion": "4.1.0"
