@@ -8199,6 +8199,10 @@
             "libraryName": "rr-notifications",
             "asOfVersion": "2.2.0"
         },
+        "rrc": {
+            "libraryName": "rrc",
+            "asOfVersion": "0.24.1"
+        },
         "rrdir": {
             "libraryName": "rrdir",
             "asOfVersion": "13.1.0"
