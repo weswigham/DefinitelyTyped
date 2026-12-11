@@ -7971,6 +7971,10 @@
             "libraryName": "redux-devtools-log-monitor",
             "asOfVersion": "2.1.0"
         },
+        "redux-duck": {
+            "libraryName": "redux-duck",
+            "asOfVersion": "1.2.0"
+        },
         "redux-little-router": {
             "libraryName": "redux-little-router",
             "asOfVersion": "15.1.0"
