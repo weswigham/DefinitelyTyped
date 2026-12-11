@@ -3169,6 +3169,10 @@
             "libraryName": "gl-react-headless",
             "asOfVersion": "6.0.0"
         },
+        "gl-react-image": {
+            "libraryName": "gl-react-image",
+            "asOfVersion": "6.0.0"
+        },
         "glob": {
             "libraryName": "glob",
             "asOfVersion": "9.0.0"
