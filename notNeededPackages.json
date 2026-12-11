@@ -5061,6 +5061,10 @@
             "libraryName": "marked",
             "asOfVersion": "6.0.0"
         },
+        "marko": {
+            "libraryName": "marko",
+            "asOfVersion": "6.5.6"
+        },
         "mastercard-oauth1-signer": {
             "libraryName": "mastercard-oauth1-signer",
             "asOfVersion": "1.2.0"
