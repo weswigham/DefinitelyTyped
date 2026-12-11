@@ -4109,6 +4109,10 @@
             "libraryName": "is-weakref",
             "asOfVersion": "1.1.0"
         },
+        "isexe": {
+            "libraryName": "isexe",
+            "asOfVersion": "4.0.0"
+        },
         "ismobilejs": {
             "libraryName": "ismobilejs",
             "asOfVersion": "1.0.0"
