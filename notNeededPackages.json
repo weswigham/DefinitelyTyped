@@ -10055,6 +10055,10 @@
             "libraryName": "write-pkg",
             "asOfVersion": "4.0.0"
         },
+        "wx-server-sdk": {
+            "libraryName": "wx-server-sdk",
+            "asOfVersion": "4.0.2"
+        },
         "wyt": {
             "libraryName": "wyt",
             "asOfVersion": "2.0.0"
