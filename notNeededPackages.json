@@ -7743,6 +7743,10 @@
             "libraryName": "react-responsive",
             "asOfVersion": "9.0.0"
         },
+        "react-responsive-spritesheet": {
+            "libraryName": "react-responsive-spritesheet",
+            "asOfVersion": "2.4.5"
+        },
         "react-rnd": {
             "libraryName": "react-rnd",
             "asOfVersion": "8.0.0"
