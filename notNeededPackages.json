@@ -6679,6 +6679,10 @@
             "libraryName": "postcss-load-config",
             "asOfVersion": "3.0.1"
         },
+        "postcss-mixins": {
+            "libraryName": "postcss-mixins",
+            "asOfVersion": "12.1.2"
+        },
         "postcss-nested": {
             "libraryName": "postcss-nested",
             "asOfVersion": "4.2.1"
