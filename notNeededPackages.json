@@ -6699,6 +6699,10 @@
             "libraryName": "postmark",
             "asOfVersion": "2.0.0"
         },
+        "preact-custom-element": {
+            "libraryName": "preact-custom-element",
+            "asOfVersion": "4.6.0"
+        },
         "preferred-pm": {
             "libraryName": "preferred-pm",
             "asOfVersion": "3.0.0"
