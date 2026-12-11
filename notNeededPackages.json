@@ -3781,6 +3781,10 @@
             "libraryName": "ink-divider",
             "asOfVersion": "2.3.2"
         },
+        "ink-select-input": {
+            "libraryName": "ink-select-input",
+            "asOfVersion": "6.2.0"
+        },
         "inquirer": {
             "libraryName": "inquirer",
             "asOfVersion": "10.0.0"
