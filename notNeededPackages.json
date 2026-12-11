@@ -6991,6 +6991,10 @@
             "libraryName": "range_check",
             "asOfVersion": "2.0.0"
         },
+        "ranjs": {
+            "libraryName": "ranjs",
+            "asOfVersion": "1.32.0"
+        },
         "raspi": {
             "libraryName": "raspi",
             "asOfVersion": "5.0.1"
