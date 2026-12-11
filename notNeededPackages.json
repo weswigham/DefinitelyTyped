@@ -6579,6 +6579,10 @@
             "libraryName": "podcast",
             "asOfVersion": "2.0.0"
         },
+        "poker-evaluator": {
+            "libraryName": "poker-evaluator",
+            "asOfVersion": "2.1.1"
+        },
         "pollyjs__adapter": {
             "libraryName": "@pollyjs/adapter",
             "asOfVersion": "6.0.4"
