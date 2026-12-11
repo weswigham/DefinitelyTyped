@@ -5605,6 +5605,10 @@
             "libraryName": "@mozilla/readability",
             "asOfVersion": "0.6.0"
         },
+        "mparticle__web-sdk": {
+            "libraryName": "@mparticle/web-sdk",
+            "asOfVersion": "2.83.0"
+        },
         "mqtt": {
             "libraryName": "mqtt",
             "asOfVersion": "2.5.0"
