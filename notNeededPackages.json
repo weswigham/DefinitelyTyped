@@ -6029,6 +6029,10 @@
             "libraryName": "openapi-factory",
             "asOfVersion": "5.2.31"
         },
+        "openapi-sampler": {
+            "libraryName": "openapi-sampler",
+            "asOfVersion": "1.7.11"
+        },
         "opencc-js": {
             "libraryName": "opencc-js",
             "asOfVersion": "1.4.2"
