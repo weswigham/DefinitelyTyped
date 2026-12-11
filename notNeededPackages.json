@@ -3785,6 +3785,10 @@
             "libraryName": "ink-select-input",
             "asOfVersion": "6.2.0"
         },
+        "ink-spinner": {
+            "libraryName": "ink-spinner",
+            "asOfVersion": "5.0.0"
+        },
         "inquirer": {
             "libraryName": "inquirer",
             "asOfVersion": "10.0.0"
