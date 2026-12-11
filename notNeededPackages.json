@@ -7423,6 +7423,10 @@
             "libraryName": "react-joyride",
             "asOfVersion": "2.0.3"
         },
+        "react-js-pagination": {
+            "libraryName": "react-js-pagination",
+            "asOfVersion": "3.1.0"
+        },
         "react-json-pretty": {
             "libraryName": "react-json-pretty",
             "asOfVersion": "2.2.0"
