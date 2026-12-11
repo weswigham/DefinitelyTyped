@@ -9271,6 +9271,10 @@
             "libraryName": "@trimblemaps/trimblemaps-js",
             "asOfVersion": "3.2.0"
         },
+        "trtc-js-sdk": {
+            "libraryName": "trtc-js-sdk",
+            "asOfVersion": "4.15.22"
+        },
         "truncate-middle": {
             "libraryName": "truncate-middle",
             "asOfVersion": "2.0.0"
