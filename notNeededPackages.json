@@ -6373,6 +6373,10 @@
             "libraryName": "passport-local-mongoose",
             "asOfVersion": "9.2.1"
         },
+        "passport-saml-metadata": {
+            "libraryName": "passport-saml-metadata",
+            "asOfVersion": "5.0.0"
+        },
         "path-case": {
             "libraryName": "path-case",
             "asOfVersion": "1.1.2"
