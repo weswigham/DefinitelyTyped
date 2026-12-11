@@ -9179,6 +9179,10 @@
             "libraryName": "theming",
             "asOfVersion": "2.0.0"
         },
+        "three-nebula": {
+            "libraryName": "three-nebula",
+            "asOfVersion": "13.3.0"
+        },
         "through2": {
             "libraryName": "through2",
             "asOfVersion": "5.0.0"
