@@ -7163,6 +7163,10 @@
             "libraryName": "react-alice-carousel",
             "asOfVersion": "1.15.3"
         },
+        "react-aria-menubutton": {
+            "libraryName": "react-aria-menubutton",
+            "asOfVersion": "8.0.0"
+        },
         "react-audio-player": {
             "libraryName": "react-audio-player",
             "asOfVersion": "0.13.0"
