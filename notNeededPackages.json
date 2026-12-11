@@ -5205,6 +5205,10 @@
             "libraryName": "math-expression-evaluator",
             "asOfVersion": "2.0.0"
         },
+        "mathieuc__tradingview": {
+            "libraryName": "@mathieuc/tradingview",
+            "asOfVersion": "4.1.3"
+        },
         "mathjs": {
             "libraryName": "mathjs",
             "asOfVersion": "9.4.1"
