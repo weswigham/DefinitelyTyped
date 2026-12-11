@@ -3845,6 +3845,10 @@
             "libraryName": "into-stream",
             "asOfVersion": "5.0.0"
         },
+        "intrinsic-scale": {
+            "libraryName": "intrinsic-scale",
+            "asOfVersion": "5.0.0"
+        },
         "intro.js": {
             "libraryName": "intro.js",
             "asOfVersion": "7.1.0"
