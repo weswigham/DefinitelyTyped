@@ -10262,6 +10262,10 @@
         "zui": {
             "libraryName": "zui",
             "asOfVersion": "3.1.0"
+        },
+        "zumly": {
+            "libraryName": "zumly",
+            "asOfVersion": "1.2.4"
         }
     }
 }
