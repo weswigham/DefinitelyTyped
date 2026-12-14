@@ -2253,6 +2253,10 @@
             "libraryName": "@ember-data/adapter",
             "asOfVersion": "5.9.1"
         },
+        "ember-data__serializer": {
+            "libraryName": "@ember-data/serializer",
+            "asOfVersion": "5.9.1"
+        },
         "ember-qunit": {
             "libraryName": "ember-qunit",
             "asOfVersion": "6.1.1"
