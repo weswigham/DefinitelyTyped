@@ -4129,6 +4129,10 @@
             "libraryName": "istextorbinary",
             "asOfVersion": "5.0.0"
         },
+        "isurl": {
+            "libraryName": "isurl",
+            "asOfVersion": "5.0.0"
+        },
         "it-all": {
             "libraryName": "it-all",
             "asOfVersion": "1.0.4"
