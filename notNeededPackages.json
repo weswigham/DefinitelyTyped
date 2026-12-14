@@ -3697,6 +3697,10 @@
             "libraryName": "iconv-lite",
             "asOfVersion": "0.4.14"
         },
+        "idle-js": {
+            "libraryName": "idle-js",
+            "asOfVersion": "2.0.0"
+        },
         "ids": {
             "libraryName": "ids",
             "asOfVersion": "0.2.2"
