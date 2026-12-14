@@ -4117,6 +4117,10 @@
             "libraryName": "ismobilejs",
             "asOfVersion": "1.0.0"
         },
+        "isomorphic-git__lightning-fs": {
+            "libraryName": "@isomorphic-git/lightning-fs",
+            "asOfVersion": "4.10.5"
+        },
         "issue-regex": {
             "libraryName": "issue-regex",
             "asOfVersion": "3.1.0"
