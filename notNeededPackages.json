@@ -3349,6 +3349,10 @@
             "libraryName": "hapi-auth-jwt2",
             "asOfVersion": "8.6.1"
         },
+        "hapi-decorators": {
+            "libraryName": "hapi-decorators",
+            "asOfVersion": "2.0.0"
+        },
         "hapi-pino": {
             "libraryName": "hapi-pino",
             "asOfVersion": "9.1.0"
