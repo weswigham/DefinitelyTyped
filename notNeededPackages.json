@@ -10258,6 +10258,10 @@
         "zrender": {
             "libraryName": "zrender",
             "asOfVersion": "5.0.0"
+        },
+        "zui": {
+            "libraryName": "zui",
+            "asOfVersion": "3.1.0"
         }
     }
 }
