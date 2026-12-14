@@ -2729,6 +2729,10 @@
             "libraryName": "feedsub",
             "asOfVersion": "0.7.5"
         },
+        "feflow__cli": {
+            "libraryName": "@feflow/cli",
+            "asOfVersion": "0.27.1"
+        },
         "fetch-headers": {
             "libraryName": "fetch-headers",
             "asOfVersion": "3.0.0"
