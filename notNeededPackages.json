@@ -3161,6 +3161,10 @@
             "libraryName": "gl-react-dom",
             "asOfVersion": "6.0.0"
         },
+        "gl-react-expo": {
+            "libraryName": "gl-react-expo",
+            "asOfVersion": "6.0.0"
+        },
         "glob": {
             "libraryName": "glob",
             "asOfVersion": "9.0.0"
