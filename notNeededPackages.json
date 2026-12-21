@@ -8907,6 +8907,10 @@
             "libraryName": "styletron-engine-atomic",
             "asOfVersion": "1.6.2"
         },
+        "styletron-engine-monolithic": {
+            "libraryName": "styletron-engine-monolithic",
+            "asOfVersion": "1.0.0"
+        },
         "subsume": {
             "libraryName": "subsume",
             "asOfVersion": "2.1.0"
