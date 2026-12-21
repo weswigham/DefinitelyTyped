@@ -4941,6 +4941,10 @@
             "libraryName": "magika",
             "asOfVersion": "0.2.8"
         },
+        "maildev": {
+            "libraryName": "maildev",
+            "asOfVersion": "3.0.0"
+        },
         "mailgen": {
             "libraryName": "mailgen",
             "asOfVersion": "2.0.15"
