@@ -9183,6 +9183,10 @@
             "libraryName": "three-nebula",
             "asOfVersion": "13.3.0"
         },
+        "throttleit": {
+            "libraryName": "throttleit",
+            "asOfVersion": "3.0.0"
+        },
         "through2": {
             "libraryName": "through2",
             "asOfVersion": "5.0.0"
