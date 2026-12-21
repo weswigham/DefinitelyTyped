@@ -8531,6 +8531,10 @@
             "libraryName": "@smallwei/avue",
             "asOfVersion": "3.8.2"
         },
+        "smartwizard": {
+            "libraryName": "smartwizard",
+            "asOfVersion": "7.2.0"
+        },
         "smooth-scrollbar": {
             "libraryName": "smooth-scrollbar",
             "asOfVersion": "8.2.5"
