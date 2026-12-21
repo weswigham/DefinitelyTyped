@@ -2069,6 +2069,10 @@
             "libraryName": "dva",
             "asOfVersion": "1.1.0"
         },
+        "dwt": {
+            "libraryName": "dwt",
+            "asOfVersion": "19.5.2"
+        },
         "earcut": {
             "libraryName": "earcut",
             "asOfVersion": "3.2.4"
