@@ -5601,6 +5601,10 @@
             "libraryName": "move-file",
             "asOfVersion": "1.1.0"
         },
+        "mozilla__readability": {
+            "libraryName": "@mozilla/readability",
+            "asOfVersion": "0.6.0"
+        },
         "mqtt": {
             "libraryName": "mqtt",
             "asOfVersion": "2.5.0"
