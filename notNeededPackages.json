@@ -4709,6 +4709,10 @@
             "libraryName": "left-pad",
             "asOfVersion": "1.2.0"
         },
+        "leo-profanity": {
+            "libraryName": "leo-profanity",
+            "asOfVersion": "1.9.0"
+        },
         "level": {
             "libraryName": "level",
             "asOfVersion": "8.0.0"
