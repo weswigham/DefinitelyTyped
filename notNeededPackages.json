@@ -8507,6 +8507,10 @@
             "libraryName": "slash",
             "asOfVersion": "3.0.0"
         },
+        "slate-irc": {
+            "libraryName": "slate-irc",
+            "asOfVersion": "0.9.7"
+        },
         "slate-react": {
             "libraryName": "slate-react",
             "asOfVersion": "0.50.0"
