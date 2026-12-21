@@ -4661,6 +4661,10 @@
             "libraryName": "lazy-value",
             "asOfVersion": "2.0.0"
         },
+        "ldap-authentication": {
+            "libraryName": "ldap-authentication",
+            "asOfVersion": "4.4.1"
+        },
         "ldclient-js": {
             "libraryName": "ldclient-js",
             "asOfVersion": "1.1.11"
