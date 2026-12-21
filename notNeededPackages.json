@@ -9891,6 +9891,10 @@
             "libraryName": "@wordpress/dom-ready",
             "asOfVersion": "2.9.0"
         },
+        "wordpress__edit-post": {
+            "libraryName": "@wordpress/edit-post",
+            "asOfVersion": "9.4.1"
+        },
         "wordpress__editor": {
             "libraryName": "@wordpress/editor",
             "asOfVersion": "14.12.0"
