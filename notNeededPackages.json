@@ -8811,6 +8811,10 @@
             "libraryName": "@storybook/vue",
             "asOfVersion": "5.2.0"
         },
+        "stream-csv-as-json": {
+            "libraryName": "stream-csv-as-json",
+            "asOfVersion": "3.1.0"
+        },
         "stream-mock": {
             "libraryName": "stream-mock",
             "asOfVersion": "2.0.1"
