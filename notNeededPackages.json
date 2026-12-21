@@ -6451,6 +6451,10 @@
             "libraryName": "phin",
             "asOfVersion": "3.4.0"
         },
+        "phoenix_live_view": {
+            "libraryName": "phoenix_live_view",
+            "asOfVersion": "1.2.18"
+        },
         "phone": {
             "libraryName": "phone",
             "asOfVersion": "3.0.0"
