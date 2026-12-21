@@ -5529,6 +5529,10 @@
             "libraryName": "moddle",
             "asOfVersion": "8.2.1"
         },
+        "mojang-minecraft-ui": {
+            "libraryName": "mojang-minecraft-ui",
+            "asOfVersion": "1.1.9"
+        },
         "moment": {
             "libraryName": "moment",
             "asOfVersion": "2.13.0"
