@@ -4917,6 +4917,10 @@
             "libraryName": "lowlight",
             "asOfVersion": "2.0.1"
         },
+        "lqip-modern": {
+            "libraryName": "lqip-modern",
+            "asOfVersion": "3.0.0"
+        },
         "lru-cache": {
             "libraryName": "lru-cache",
             "asOfVersion": "7.10.0"
