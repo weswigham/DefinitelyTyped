@@ -4521,6 +4521,10 @@
             "libraryName": "keycloak-js",
             "asOfVersion": "3.4.1"
         },
+        "keystonejs__session": {
+            "libraryName": "@keystonejs/session",
+            "asOfVersion": "8.3.2"
+        },
         "keytar": {
             "libraryName": "keytar",
             "asOfVersion": "4.4.2"
