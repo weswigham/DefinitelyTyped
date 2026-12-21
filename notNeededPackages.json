@@ -5653,6 +5653,10 @@
             "libraryName": "multimatch",
             "asOfVersion": "4.0.0"
         },
+        "multiplexjs": {
+            "libraryName": "multiplexjs",
+            "asOfVersion": "1.0.0"
+        },
         "murmurhash": {
             "libraryName": "murmurhash",
             "asOfVersion": "2.0.0"
