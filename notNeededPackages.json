@@ -4877,6 +4877,10 @@
             "libraryName": "logrocket-react",
             "asOfVersion": "7.0.0"
         },
+        "logstub": {
+            "libraryName": "logstub",
+            "asOfVersion": "2.0.0"
+        },
         "long": {
             "libraryName": "long",
             "asOfVersion": "5.0.0"
