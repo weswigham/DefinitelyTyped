@@ -8711,6 +8711,10 @@
             "libraryName": "stat-mode",
             "asOfVersion": "1.0.0"
         },
+        "steamapi": {
+            "libraryName": "steamapi",
+            "asOfVersion": "3.1.5"
+        },
         "stellar-base": {
             "libraryName": "stellar-base",
             "asOfVersion": "0.13.2"
