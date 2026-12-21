@@ -4101,6 +4101,10 @@
             "libraryName": "is-url-superb",
             "asOfVersion": "3.0.0"
         },
+        "is-valid-domain": {
+            "libraryName": "is-valid-domain",
+            "asOfVersion": "0.1.6"
+        },
         "is-weakref": {
             "libraryName": "is-weakref",
             "asOfVersion": "1.1.0"
