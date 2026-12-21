@@ -4149,6 +4149,10 @@
             "libraryName": "jabber",
             "asOfVersion": "1.6.0"
         },
+        "jalaali-js": {
+            "libraryName": "jalaali-js",
+            "asOfVersion": "2.0.1"
+        },
         "jasmine-expect": {
             "libraryName": "jasmine-expect",
             "asOfVersion": "3.8.1"
