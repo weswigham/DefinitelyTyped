@@ -3773,6 +3773,10 @@
             "libraryName": "ink",
             "asOfVersion": "2.0.2"
         },
+        "ink-big-text": {
+            "libraryName": "ink-big-text",
+            "asOfVersion": "2.0.0"
+        },
         "ink-divider": {
             "libraryName": "ink-divider",
             "asOfVersion": "2.3.2"
