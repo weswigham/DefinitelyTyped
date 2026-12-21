@@ -5041,6 +5041,10 @@
             "libraryName": "markdown-it-highlightjs",
             "asOfVersion": "4.0.1"
         },
+        "markdown-magic": {
+            "libraryName": "markdown-magic",
+            "asOfVersion": "4.11.1"
+        },
         "markdown-table": {
             "libraryName": "markdown-table",
             "asOfVersion": "3.0.0"
