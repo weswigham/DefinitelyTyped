@@ -5093,6 +5093,10 @@
             "libraryName": "@material/auto-init",
             "asOfVersion": "1.0.0"
         },
+        "material__base": {
+            "libraryName": "@material/base",
+            "asOfVersion": "14.0.0"
+        },
         "material__checkbox": {
             "libraryName": "@material/checkbox",
             "asOfVersion": "1.0.0"
