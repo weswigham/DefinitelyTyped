@@ -122,7 +122,6 @@
         "html-to-text",
         "i18next-sprintf-postprocessor",
         "identicon.js",
-        "image-blob-reduce",
         "imagemin-svgo",
         "imagemin-webp",
         "input-moment",
