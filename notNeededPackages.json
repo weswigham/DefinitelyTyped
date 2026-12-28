@@ -4325,6 +4325,10 @@
             "libraryName": "json-api-serializer",
             "asOfVersion": "2.8.0"
         },
+        "json-file-plus": {
+            "libraryName": "json-file-plus",
+            "asOfVersion": "4.0.2"
+        },
         "json-rules-engine": {
             "libraryName": "json-rules-engine",
             "asOfVersion": "4.1.0"
