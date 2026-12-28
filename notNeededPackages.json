@@ -4245,6 +4245,10 @@
             "libraryName": "jimp",
             "asOfVersion": "0.2.28"
         },
+        "jira2slack": {
+            "libraryName": "jira2slack",
+            "asOfVersion": "1.4.0"
+        },
         "jodata": {
             "libraryName": "jodata",
             "asOfVersion": "1.0.13"
