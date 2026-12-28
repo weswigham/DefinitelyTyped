@@ -8835,6 +8835,10 @@
             "libraryName": "stream-csv-as-json",
             "asOfVersion": "3.2.0"
         },
+        "stream-fork": {
+            "libraryName": "stream-fork",
+            "asOfVersion": "2.0.0"
+        },
         "stream-mock": {
             "libraryName": "stream-mock",
             "asOfVersion": "2.0.1"
