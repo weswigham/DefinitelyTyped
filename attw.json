@@ -8,7 +8,6 @@
     ],
     "failingPackages": [
         "af-utils__react-table",
-        "af-utils__react-virtual-headless",
         "ahoy.js",
         "alcides",
         "angular-gridster",
