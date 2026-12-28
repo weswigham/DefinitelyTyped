@@ -5897,6 +5897,10 @@
             "libraryName": "node-zendesk",
             "asOfVersion": "5.0.0"
         },
+        "node-zopfli-es": {
+            "libraryName": "node-zopfli-es",
+            "asOfVersion": "3.0.0"
+        },
         "nodecredstash": {
             "libraryName": "nodecredstash",
             "asOfVersion": "3.0.0"
