@@ -9783,6 +9783,10 @@
             "libraryName": "wif",
             "asOfVersion": "5.0.0"
         },
+        "wifgrs": {
+            "libraryName": "wifgrs",
+            "asOfVersion": "5.0.0"
+        },
         "wikidata-sdk": {
             "libraryName": "wikidata-sdk",
             "asOfVersion": "6.1.0"
