@@ -5305,6 +5305,10 @@
             "libraryName": "mermaid",
             "asOfVersion": "9.2.0"
         },
+        "metaget": {
+            "libraryName": "metaget",
+            "asOfVersion": "2.0.1"
+        },
         "metalsmith": {
             "libraryName": "metalsmith",
             "asOfVersion": "2.6.0"
