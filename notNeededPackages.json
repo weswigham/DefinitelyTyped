@@ -1344,6 +1344,10 @@
             "libraryName": "composer-concerto",
             "asOfVersion": "0.71.1"
         },
+        "compressible": {
+            "libraryName": "compressible",
+            "asOfVersion": "3.0.0"
+        },
         "compression-webpack-plugin": {
             "libraryName": "compression-webpack-plugin",
             "asOfVersion": "9.1.1"
